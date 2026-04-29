@@ -3,65 +3,1101 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PropDecoded · CondoSwift — Property Intelligence Platform</title>
+<title>PropDecoded · Property Intelligence Platform</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Bai+Jamjuree:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Bai+Jamjuree:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
-/* ============ RESET & TOKENS ============ */
+
+/* ================================ DESIGN TOKENS ================================ */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html,body{height:100%}
 :root{
-  /* Surfaces */
-  --bg-base:#080C16;
-  --bg-canvas:#0B1220;
-  --bg-surface:#111A2E;
-  --bg-surface-2:#172339;
-  --bg-surface-3:#1E2C47;
-  --bg-elevated:#1A2742;
-  /* Borders */
-  --border:#1E2A40;
-  --border-strong:#2A3A57;
-  --border-glow:rgba(94,234,212,0.18);
-  /* Text */
-  --text-primary:#EEF2F8;
-  --text-secondary:#C4CDD9;
-  --text-muted:#8B97AB;
-  --text-dim:#5C6779;
-  /* Accents */
-  --teal:#5EEAD4;
-  --teal-strong:#2DD4BF;
-  --teal-dim:#14B8A6;
-  --teal-soft:rgba(94,234,212,0.10);
-  --teal-glow:rgba(94,234,212,0.20);
-  /* Semantic */
-  --good:#34D399;
-  --good-soft:rgba(52,211,153,0.12);
-  --warn:#FBBF24;
-  --warn-soft:rgba(251,191,36,0.12);
-  --bad:#FB7185;
-  --bad-soft:rgba(251,113,133,0.12);
-  --info:#60A5FA;
-  --info-soft:rgba(96,165,250,0.12);
-  --violet:#A78BFA;
-  /* Heat */
-  --heat-cool:#1E40AF;
-  --heat-mid:#06B6D4;
-  --heat-warm:#FBBF24;
-  --heat-hot:#EF4444;
-  /* Type */
-  --font-display:"Bricolage Grotesque","IBM Plex Sans Thai",system-ui,sans-serif;
-  --font-body:"IBM Plex Sans","IBM Plex Sans Thai",system-ui,sans-serif;
-  --font-mono:"JetBrains Mono",ui-monospace,monospace;
-  /* Layout */
+  /* base palette — light + sage green */
+  --bg:#F7F5EF;
+  --surface:#FFFFFF;
+  --surface-2:#F1ECE0;
+  --surface-3:#FAF8F2;
+  --surface-canvas:#F4EFE2;
+  --ink:#1F2421;
+  --ink-soft:#3F4744;
+  --muted:#6B6B68;
+  --dim:#9A9A95;
+  --line:#E5DFD2;
+  --line-strong:#D2C9B7;
+
+  /* primary (sage green) */
+  --primary:#2F5D50;
+  --primary-hover:#234A40;
+  --primary-soft:#E6EFEB;
+  --primary-glow:rgba(47,93,80,0.16);
+
+  /* accent (terracotta) */
+  --accent:#C4633A;
+  --accent-soft:#FBE8DC;
+
+  /* semantic */
+  --good:#2F7A4F;
+  --good-soft:#DFF0E5;
+  --warn:#8C6920;
+  --warn-soft:#FBF1D6;
+  --bad:#A85541;
+  --bad-soft:#F4DDD8;
+  --info:#4A7B8B;
+  --info-soft:#DCE8EC;
+  --violet:#7C5BA8;
+  --violet-soft:#ECE5F4;
+
+  /* shadows (soft for light theme) */
+  --shadow-sm:0 1px 2px rgba(31,36,33,0.04),0 1px 3px rgba(31,36,33,0.05);
+  --shadow-md:0 4px 14px rgba(31,36,33,0.06),0 2px 4px rgba(31,36,33,0.04);
+  --shadow-lg:0 12px 32px rgba(31,36,33,0.08),0 4px 8px rgba(31,36,33,0.04);
+
+  /* fonts */
+  --font-display:'Bricolage Grotesque','Bai Jamjuree','IBM Plex Sans Thai',system-ui,sans-serif;
+  --font-body:'IBM Plex Sans Thai','IBM Plex Sans','Bai Jamjuree',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+
+  /* layout */
   --topbar-h:64px;
   --sidebar-w:248px;
+
+  /* shims for investor CSS (variables used by investor code map to our palette) */
+  --bg-base:var(--bg);
+  --bg-canvas:var(--surface-3);
+  --bg-surface:var(--surface);
+  --bg-surface-2:var(--surface-2);
+  --bg-surface-3:#F0EBDC;
+  --bg-elevated:var(--surface);
+  --border:var(--line);
+  --border-strong:var(--line-strong);
+  --border-glow:rgba(47,93,80,0.18);
+  --text-primary:var(--ink);
+  --text-secondary:var(--ink-soft);
+  --text-muted:var(--muted);
+  --text-dim:var(--dim);
+  --teal:var(--primary);
+  --teal-strong:var(--primary);
+  --teal-dim:var(--primary-hover);
+  --teal-soft:var(--primary-soft);
+  --teal-glow:var(--primary-glow);
+  --heat-cool:#4A7B8B;
+  --heat-mid:#2F5D50;
+  --heat-warm:#C4633A;
+  --heat-hot:#A85541;
   --radius-sm:6px;
   --radius:10px;
   --radius-lg:14px;
   --radius-xl:20px;
 }
+
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:14px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(900px 500px at 90% -10%, rgba(47,93,80,0.05), transparent 60%),
+    radial-gradient(700px 400px at -5% 30%, rgba(196,99,58,0.03), transparent 60%);
+  background-attachment:fixed;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--line-strong);border-radius:10px;border:2px solid var(--bg)}
+::-webkit-scrollbar-thumb:hover{background:var(--muted)}
+
+/* ================================ TOPBAR ================================ */
+.topbar{
+  position:fixed;top:0;left:0;right:0;height:var(--topbar-h);
+  background:rgba(247,245,239,0.85);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:24px;padding:0 24px;z-index:100;
+}
+.topbar .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;flex-shrink:0}
+.topbar .brand-mark{
+  width:34px;height:34px;border-radius:9px;
+  background:linear-gradient(135deg,var(--primary) 0%,var(--primary-hover) 100%);
+  display:grid;place-items:center;color:#fff;font-family:var(--font-display);
+  font-weight:700;font-size:14px;letter-spacing:-0.02em;
+  box-shadow:0 0 0 1px rgba(47,93,80,0.2),0 4px 14px rgba(47,93,80,0.18);
+}
+.topbar .brand-name{
+  font-family:var(--font-display);font-weight:600;font-size:17px;letter-spacing:-0.01em;color:var(--ink);
+}
+.topbar .brand-tag{font-size:11px;color:var(--muted);font-weight:400;letter-spacing:0.08em;text-transform:uppercase;margin-top:1px}
+
+.search-bar{flex:1;max-width:520px;position:relative}
+.search-bar input{
+  width:100%;height:40px;background:var(--surface);border:1px solid var(--line);
+  border-radius:10px;color:var(--ink);font-family:inherit;font-size:13px;
+  padding:0 16px 0 42px;transition:all 0.18s;
+}
+.search-bar input::placeholder{color:var(--dim)}
+.search-bar input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+.search-bar svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
+
+.mode-toggle{
+  display:inline-flex;background:var(--surface-2);border:1px solid var(--line);
+  border-radius:10px;padding:3px;flex-shrink:0;
+}
+.mode-toggle button{
+  background:none;border:none;padding:7px 16px;border-radius:7px;
+  color:var(--muted);font-family:inherit;font-size:12.5px;font-weight:500;
+  cursor:pointer;transition:all 0.18s;letter-spacing:0.01em;
+}
+.mode-toggle button.active{
+  background:var(--primary);color:#fff;font-weight:600;
+  box-shadow:0 0 0 1px rgba(47,93,80,0.2),0 2px 8px rgba(47,93,80,0.18);
+}
+.mode-toggle button:not(.active):hover{color:var(--ink)}
+
+.topbar-right{display:flex;align-items:center;gap:14px;margin-left:auto}
+.icon-btn{
+  width:38px;height:38px;border-radius:9px;background:var(--surface);border:1px solid var(--line);
+  display:grid;place-items:center;cursor:pointer;color:var(--muted);transition:all 0.18s;position:relative;
+}
+.icon-btn:hover{color:var(--primary);border-color:var(--line-strong)}
+.icon-btn .dot{
+  position:absolute;top:8px;right:8px;width:7px;height:7px;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 0 2px var(--surface);
+}
+.avatar{
+  width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px;cursor:pointer;
+  box-shadow:0 0 0 2px var(--bg);
+}
+
+.menu-trigger{display:none}
+
+/* ================================ MODE SWITCHING ================================ */
+body[data-mode="renter"] #investor-view{display:none}
+body[data-mode="investor"] #renter-view{display:none}
+body[data-mode="renter"] .menu-trigger.menu-investor{display:none}
+body[data-mode="investor"] .menu-trigger.menu-renter{display:none}
+
+/* Both views need padding-top to clear topbar */
+#renter-view,#investor-view{padding-top:var(--topbar-h)}
+
+/* ================================ RESPONSIVE TOPBAR ================================ */
+@media (max-width:900px){
+  .menu-trigger{display:grid}
+  .search-bar{display:none}
+  .topbar .brand-tag{display:none}
+  .topbar{padding:0 14px;gap:12px}
+  .topbar-right .icon-btn{display:none}
+}
+@media (max-width:560px){
+  .topbar{gap:8px;padding:0 10px}
+  .mode-toggle button{padding:6px 10px;font-size:11.5px}
+  .topbar .brand-mark{width:30px;height:30px;font-size:13px}
+  .avatar{width:34px;height:34px;font-size:12px}
+  .menu-trigger{width:34px;height:34px}
+}
+@media (max-width:400px){
+  .mode-toggle button{padding:6px 9px;font-size:11px}
+  .topbar .brand-name{display:none}
+  .topbar{gap:6px}
+}
+
+
+
+/* ================================ TENANT (RENTER VIEW) STYLES ================================ */
+
+  
+
+  
+
+  
+
+  h1, h2, h3, h4 {
+    font-family: 'Bai Jamjuree', 'IBM Plex Sans Thai', sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin: 0;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: inherit;
+  }
+
+  input, select {
+    font-family: inherit;
+    font-size: inherit;
+    color: var(--ink);
+  }
+
+  /* ============ HEADER ============ */
+  
+  
+  
+  .brand-mark {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--primary);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-family: 'Bai Jamjuree', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: -0.02em;
+  }
+  .brand-name {
+    font-family: 'Bai Jamjuree', sans-serif;
+    font-weight: 600;
+    font-size: 32px;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    text-align: left;
+    line-height: 1.1;
+  }
+  .brand-name .by {
+    color: var(--muted);
+    font-weight: 400;
+    font-size: 14px;
+    margin-left: 6px;
+  }
+  .brand-tag {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 4px;
+    text-align: left;
+  }
+
+  
+  
+  
+  
+  
+
+  /* ============ MAIN LAYOUT ============ */
+  .layout {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 24px 24px 60px;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  /* ============ SIDEBAR FILTER ============ */
+  .sidebar {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px 22px 20px;
+    position: sticky;
+    top: 16px;
+    box-shadow: var(--shadow-sm);
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+  }
+  .sidebar-title {
+    font-family: 'Bai Jamjuree', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .sidebar-title::before {
+    content: "";
+    width: 4px;
+    height: 18px;
+    background: var(--primary);
+    border-radius: 2px;
+  }
+
+  .filter-block { margin-bottom: 18px; }
+  .filter-block:last-of-type { margin-bottom: 0; }
+  .filter-block label.legend {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .price-inputs {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 6px;
+    align-items: center;
+  }
+  .price-inputs input {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 13px;
+    background: var(--surface);
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .price-inputs input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+  }
+  .price-inputs .dash {
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+  }
+  .price-hint {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  /* Radio group */
+  .radio-group { display: flex; flex-direction: column; gap: 4px; }
+  .radio-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    transition: background 0.12s;
+  }
+  .radio-row:hover { background: var(--surface-2); }
+  .radio-row input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    border: 1.5px solid var(--line-strong);
+    border-radius: 999px;
+    margin: 0;
+    cursor: pointer;
+    position: relative;
+    flex-shrink: 0;
+    transition: border-color 0.15s;
+  }
+  .radio-row input[type="radio"]:checked {
+    border-color: var(--primary);
+    border-width: 5px;
+  }
+  .radio-row input[type="radio"]:checked + span {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* Checkbox row */
+  .check-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    transition: background 0.12s;
+  }
+  .check-row:hover { background: var(--surface-2); }
+  .check-row input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 17px;
+    height: 17px;
+    border: 1.5px solid var(--line-strong);
+    border-radius: 5px;
+    margin: 0;
+    cursor: pointer;
+    position: relative;
+    flex-shrink: 0;
+    transition: all 0.15s;
+  }
+  .check-row input[type="checkbox"]:checked {
+    background: var(--primary);
+    border-color: var(--primary);
+  }
+  .check-row input[type="checkbox"]:checked::after {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 1px;
+    width: 5px;
+    height: 9px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+
+  .filter-divider {
+    border-top: 1px solid var(--line);
+    margin: 18px -22px;
+  }
+
+  .sidebar-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .btn-search, .btn-reset {
+    padding: 11px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.15s;
+  }
+  .btn-search {
+    background: var(--primary);
+    color: #fff;
+  }
+  .btn-search:hover { background: var(--primary-hover); }
+  .btn-reset {
+    background: var(--surface-2);
+    color: var(--ink-soft);
+  }
+  .btn-reset:hover { background: var(--line); color: var(--ink); }
+
+  /* ============ MAIN COLUMN ============ */
+  .main-col { min-width: 0; }
+
+  .search-bar {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 6px 6px 6px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow 0.2s, border-color 0.2s;
+    margin-bottom: 18px;
+  }
+  .search-bar:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px var(--primary-soft);
+  }
+  .search-bar .search-icon {
+    color: var(--muted);
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .search-bar input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 12px 0;
+    font-size: 15px;
+  }
+  .search-bar input::placeholder { color: var(--muted); }
+
+  .results-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .result-count {
+    font-family: 'Bai Jamjuree', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+  }
+  .result-count .count-num { color: var(--primary); }
+  .results-actions { display: flex; gap: 8px; align-items: center; }
+  .sort-select {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 30px 8px 14px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    font-weight: 500;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%236B6B68' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+  }
+  .map-toggle {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s;
+  }
+  .map-toggle:hover { background: var(--surface-2); border-color: var(--line-strong); }
+
+  /* ============ LISTING CARDS ============ */
+  .listings {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    cursor: pointer;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--line-strong);
+  }
+
+  .card-image {
+    aspect-ratio: 16 / 10;
+    background: var(--surface-2);
+    background-size: cover;
+    background-position: center;
+    position: relative;
+  }
+  .available-pill {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .available-pill.fresh {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  .card-body {
+    padding: 14px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .card-title {
+    font-family: 'Bai Jamjuree', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
+  .card-area {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .card-area .station {
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+
+  .card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-bottom: 12px;
+  }
+  .card-meta .meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .card-meta .meta .icon {
+    font-size: 13px;
+    line-height: 1;
+  }
+
+  .card-emoji-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .card-emoji-row .ei {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background: var(--surface-2);
+    font-size: 15px;
+    position: relative;
+  }
+  .card-emoji-row .ei.no {
+    opacity: 0.45;
+    background: transparent;
+    border: 1px dashed var(--line-strong);
+  }
+  .card-emoji-row .ei.no::after {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    background-image: linear-gradient(135deg, transparent calc(50% - 1px), var(--bad) calc(50% - 1px), var(--bad) calc(50% + 1px), transparent calc(50% + 1px));
+    border-radius: 4px;
+  }
+
+  .card-bottom {
+    margin-top: auto;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+  }
+  .card-price {
+    display: flex;
+    align-items: baseline;
+    gap: 3px;
+  }
+  .card-price .v {
+    font-family: 'Bai Jamjuree', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+  .card-price .u {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .card-cta {
+    background: var(--primary);
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 500;
+    transition: background 0.15s;
+  }
+  .card-cta:hover { background: var(--primary-hover); }
+
+  /* ============ EMPTY STATE ============ */
+  .empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 24px;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px dashed var(--line);
+    border-radius: 14px;
+  }
+  .empty-state .e-icon { font-size: 36px; margin-bottom: 10px; }
+  .empty-state h3 { color: var(--ink); margin-bottom: 6px; font-size: 17px; }
+
+  /* ============ MODAL ============ */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(31, 36, 33, 0.5);
+    backdrop-filter: blur(4px);
+    z-index: 100;
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 40px 16px;
+    overflow-y: auto;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--surface);
+    border-radius: 18px;
+    max-width: 820px;
+    width: 100%;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    overflow: hidden;
+    animation: modalIn 0.25s cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  @keyframes modalIn {
+    from { transform: translateY(20px) scale(0.98); opacity: 0; }
+    to { transform: translateY(0) scale(1); opacity: 1; }
+  }
+  .modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(8px);
+    box-shadow: var(--shadow-sm);
+    display: grid;
+    place-items: center;
+    z-index: 10;
+    font-size: 18px;
+    color: var(--ink);
+    transition: background 0.15s;
+  }
+  .modal-close:hover { background: #fff; }
+
+  .modal-photos {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 4px;
+    height: 320px;
+    background: var(--surface-2);
+  }
+  .modal-photo {
+    background-size: cover;
+    background-position: center;
+    background-color: var(--surface-2);
+  }
+  .modal-photo:nth-child(1) { grid-row: span 2; }
+
+  .modal-content { padding: 24px 28px 28px; }
+
+  .modal-title {
+    font-family: 'Bai Jamjuree', sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+  .modal-area {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
+  .modal-price-strip {
+    background: var(--primary-soft);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .modal-price-strip .v {
+    font-family: 'Bai Jamjuree', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: -0.02em;
+  }
+  .modal-price-strip .u {
+    color: var(--ink-soft);
+    font-size: 14px;
+    font-weight: 400;
+  }
+  .modal-price-strip .deposit {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    text-align: right;
+  }
+
+  .section-title {
+    font-family: 'Bai Jamjuree', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title::before {
+    content: "";
+    width: 3px;
+    height: 14px;
+    background: var(--primary);
+    border-radius: 2px;
+  }
+  .modal-section { margin-bottom: 22px; }
+
+  .icon-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 16px;
+  }
+  .icon-list .row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    padding: 6px 0;
+  }
+  .icon-list .row .em {
+    font-size: 18px;
+    width: 28px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .icon-list .row .lab { color: var(--muted); }
+  .icon-list .row .val { color: var(--ink); font-weight: 500; margin-left: auto; text-align: right; }
+
+  .policy-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .policy-card {
+    background: var(--surface-2);
+    border-radius: 12px;
+    padding: 14px 10px;
+    text-align: center;
+    border: 1px solid var(--line);
+  }
+  .policy-card .em {
+    font-size: 28px;
+    margin-bottom: 6px;
+    line-height: 1;
+  }
+  .policy-card.no .em {
+    opacity: 0.4;
+    filter: grayscale(0.8);
+  }
+  .policy-card .label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+  .policy-card.no .label { color: var(--bad); }
+  .policy-card.warn .label { color: var(--warn); }
+  .policy-card.yes .label { color: var(--primary); }
+  .policy-card .desc {
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  .appliances-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .app-pill {
+    background: var(--surface-2);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+  }
+
+  .know-before {
+    background: var(--warn-bg);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .know-before .kb-title {
+    font-family: 'Bai Jamjuree', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--warn);
+    margin-bottom: 8px;
+  }
+  .know-before ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.65;
+  }
+  .know-before li { margin-bottom: 2px; }
+
+  .area-cta {
+    margin-top: 14px;
+    padding: 14px 16px;
+    background: var(--primary-soft);
+    border: 1px dashed var(--primary);
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .area-cta-text { flex: 1; min-width: 180px; }
+  .area-cta-text strong {
+    font-family: 'Bai Jamjuree', sans-serif;
+    color: var(--primary);
+    font-size: 14px;
+    display: block;
+    margin-bottom: 2px;
+  }
+  .area-cta-text span { font-size: 12.5px; color: var(--ink-soft); }
+  .area-cta a {
+    background: var(--primary);
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .area-cta a:hover { background: var(--primary-hover); }
+
+  .contact-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 22px;
+  }
+  .contact-btn {
+    padding: 13px 10px;
+    border-radius: 12px;
+    font-weight: 500;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.15s;
+  }
+  .contact-call { background: var(--primary); color: #fff; }
+  .contact-call:hover { background: var(--primary-hover); }
+  .contact-line { background: #06C755; color: #fff; }
+  .contact-line:hover { background: #05a847; }
+  .contact-msg { background: var(--surface-2); color: var(--ink); }
+  .contact-msg:hover { background: var(--line); }
+
+  /* ============ FOOTER ============ */
+  .site-footer {
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+    padding: 24px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .site-footer .fb {
+    font-family: 'Bai Jamjuree', sans-serif;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  /* ============ MOBILE FILTER TRIGGER ============ */
+  .mobile-filter-bar {
+    display: none;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    padding: 12px 16px;
+    gap: 8px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    align-items: center;
+  }
+  .filter-trigger {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .filter-trigger .badge-count {
+    background: var(--primary);
+    color: #fff;
+    border-radius: 999px;
+    padding: 1px 7px;
+    font-size: 11px;
+    font-weight: 600;
+    min-width: 18px;
+    text-align: center;
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 980px) {
+    .layout { grid-template-columns: 1fr; padding: 16px 16px 40px; }
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 50;
+      width: 320px;
+      max-width: 88vw;
+      border-radius: 0;
+      border: none;
+      border-right: 1px solid var(--line);
+      transform: translateX(-100%);
+      transition: transform 0.25s ease;
+      overflow-y: auto;
+      max-height: 100vh;
+    }
+    .sidebar.open { transform: translateX(0); }
+    .sidebar-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 36, 33, 0.4);
+      z-index: 49;
+      display: none;
+    }
+    .sidebar-overlay.show { display: block; }
+    .mobile-filter-bar { display: flex; }
+    
+    .brand-name { font-size: 24px; }
+    .brand-tag { font-size: 12.5px; }
+    
+    
+    
+    .listings { grid-template-columns: 1fr; gap: 14px; }
+    .modal-backdrop { padding: 0; align-items: stretch; }
+    .modal { border-radius: 0; min-height: 100vh; }
+    .modal-photos { grid-template-columns: 1fr 1fr; height: 220px; }
+    .modal-photos .modal-photo:nth-child(1) { grid-row: span 1; grid-column: span 2; }
+    .modal-photos .modal-photo:nth-child(4),
+    .modal-photos .modal-photo:nth-child(5) { display: none; }
+    .modal-content { padding: 18px 16px 26px; }
+    .icon-list { grid-template-columns: 1fr; }
+    .contact-row { grid-template-columns: 1fr; }
+    .results-actions .map-toggle { display: none; }
+  }
+  @media (min-width: 1100px) {
+    .listings { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+
+/* ================================ INVESTOR VIEW STYLES ================================ */
+
+/* ============ RESET & TOKENS ============ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
 
 html,body{height:100%}
 body{
@@ -128,7 +1164,7 @@ body{
 }
 .mode-toggle button.active{
   background:linear-gradient(180deg,var(--teal-strong),var(--teal-dim));
-  color:#062825;font-weight:600;
+  color:#fff;font-weight:600;
   box-shadow:0 0 0 1px rgba(94,234,212,0.4),0 2px 8px rgba(94,234,212,0.25);
 }
 .mode-toggle button:not(.active):hover{color:var(--text-primary)}
@@ -145,8 +1181,8 @@ body{
 }
 .avatar{
   width:38px;height:38px;border-radius:50%;
-  background:linear-gradient(135deg,#5EEAD4,#A78BFA);
-  display:grid;place-items:center;color:#062825;font-weight:700;font-size:13px;cursor:pointer;
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px;cursor:pointer;
   box-shadow:0 0 0 2px var(--bg-base),0 0 0 3px rgba(94,234,212,0.3);
 }
 
@@ -364,7 +1400,7 @@ section{scroll-margin-top:calc(var(--topbar-h) + 12px);margin-bottom:48px}
 .station-marker{
   width:22px;height:22px;border-radius:50%;
   background:linear-gradient(135deg,var(--teal),var(--teal-dim));
-  display:grid;place-items:center;color:#062825;font-size:10px;font-weight:700;
+  display:grid;place-items:center;color:#fff;font-size:10px;font-weight:700;
   box-shadow:0 0 0 2px rgba(11,18,32,0.9),0 0 12px var(--teal-glow);
   border:none;
 }
@@ -382,7 +1418,7 @@ section{scroll-margin-top:calc(var(--topbar-h) + 12px);margin-bottom:48px}
 }
 .legend-bar{
   height:6px;width:180px;border-radius:3px;
-  background:linear-gradient(90deg,#1E40AF 0%,#06B6D4 30%,#10B981 50%,#FBBF24 75%,#EF4444 100%);
+  background:linear-gradient(90deg,#4A7B8B 0%,#5C9685 30%,#2F7A4F 50%,#C4943A 75%,#A85541 100%);
   margin:6px 0 4px;
 }
 .legend-row{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10px}
@@ -423,7 +1459,7 @@ section{scroll-margin-top:calc(var(--topbar-h) + 12px);margin-bottom:48px}
 /* Range gauge */
 .range-track{
   height:8px;border-radius:99px;margin:14px 0 8px;position:relative;
-  background:linear-gradient(90deg,#1E40AF 0%,#06B6D4 25%,#10B981 50%,#FBBF24 75%,#EF4444 100%);
+  background:linear-gradient(90deg,#4A7B8B 0%,#5C9685 25%,#2F7A4F 50%,#C4943A 75%,#A85541 100%);
 }
 .range-marker{
   position:absolute;top:-4px;width:3px;height:16px;background:#fff;border-radius:2px;
@@ -576,7 +1612,7 @@ section{scroll-margin-top:calc(var(--topbar-h) + 12px);margin-bottom:48px}
   font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer;transition:all 0.15s;border:1px solid transparent;
 }
 .btn-primary{
-  background:linear-gradient(180deg,var(--teal),var(--teal-dim));color:#062825;
+  background:linear-gradient(180deg,var(--teal),var(--teal-dim));color:#fff;
   box-shadow:0 0 0 1px rgba(94,234,212,0.4);
 }
 .btn-primary:hover{box-shadow:0 0 0 1px rgba(94,234,212,0.6),0 4px 16px rgba(94,234,212,0.25)}
@@ -695,7 +1731,7 @@ table.port-table{width:100%;border-collapse:collapse;font-size:12.5px}
   font-size:12px;color:#FCD34D;line-height:1.55;
 }
 .notice-banner svg{flex-shrink:0;margin-top:1px}
-.notice-banner b{color:#FBBF24}
+.notice-banner b{color:#C4943A}
 
 /* ============ CONTACT ============ */
 .contact-card{
@@ -769,1064 +1805,715 @@ table.port-table{width:100%;border-collapse:collapse;font-size:12.5px}
 }
 
 
-/* ============ MODE SWITCHING ============ */
-body[data-mode="investor"] #renter-view{display:none}
-body[data-mode="renter"] #investor-view{display:none}
+/* ================================ INVESTOR LIGHT-THEME OVERRIDES ================================ */
 
-/* When in renter mode, body uses the renter cream background */
-body[data-mode="renter"]{
-  background:#F7F5EF;
-  color:#1F2421;
-  font-family:'IBM Plex Sans Thai','Bai Jamjuree',system-ui,sans-serif;
-  background-image:none;
-}
 
-/* Topbar adapts based on mode */
-body[data-mode="renter"] .topbar{
-  background:rgba(255,255,255,0.95);
-  border-bottom:1px solid #E5DFD2;
-  color:#1F2421;
+/* ============ INVESTOR LIGHT THEME OVERRIDES ============ */
+/* Topbar inside investor was custom — disable since unified topbar above */
+body[data-mode="investor"] .topbar{
+  background:rgba(247,245,239,0.85) !important;
 }
-body[data-mode="renter"] .brand-mark{
-  background:linear-gradient(135deg,#2F5D50 0%,#234A40 100%);
-  box-shadow:0 0 0 1px rgba(47,93,80,0.2),0 4px 16px rgba(47,93,80,0.15);
+/* Hero in light theme */
+body[data-mode="investor"] .hero{
+  background:
+    radial-gradient(800px 300px at 90% 0%, var(--primary-soft), transparent 60%),
+    radial-gradient(600px 300px at 0% 100%, var(--accent-soft), transparent 70%),
+    var(--surface);
+  border:1px solid var(--line);
 }
-body[data-mode="renter"] .brand-name{
-  background:linear-gradient(180deg,#1F2421,#3F4744);
+body[data-mode="investor"] .hero::before{
+  background-image:
+    linear-gradient(rgba(47,93,80,0.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(47,93,80,0.04) 1px,transparent 1px);
+}
+body[data-mode="investor"] .hero-eyebrow{
+  background:var(--primary-soft);border:1px solid rgba(47,93,80,0.2);color:var(--primary);
+}
+body[data-mode="investor"] .hero h1{
+  background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--ink);
+}
+body[data-mode="investor"] .hero h1 .accent{
+  background:linear-gradient(135deg,var(--primary) 0%,var(--accent) 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
-body[data-mode="renter"] .brand-tag{color:#6B6B68}
-body[data-mode="renter"] .search-bar input{
-  background:#FFFFFF;border:1px solid #E5DFD2;color:#1F2421;
+body[data-mode="investor"] .hero-sub{color:var(--ink-soft)}
+body[data-mode="investor"] .hero-stat .value{color:var(--ink)}
+body[data-mode="investor"] .hero-stat .delta.down{color:var(--bad)}
+
+/* Sidebar (investor nav) — change from dark canvas to white */
+body[data-mode="investor"] .sidebar{
+  background:var(--surface);border-right:1px solid var(--line);
 }
-body[data-mode="renter"] .search-bar input::placeholder{color:#9A9A95}
-body[data-mode="renter"] .search-bar input:focus{
-  border-color:#2F5D50;box-shadow:0 0 0 3px rgba(47,93,80,0.1);
+body[data-mode="investor"] .nav-item{color:var(--muted)}
+body[data-mode="investor"] .nav-item:hover{color:var(--ink);background:var(--surface-2)}
+body[data-mode="investor"] .nav-item.active{color:var(--primary);background:var(--primary-soft)}
+body[data-mode="investor"] .nav-item.active::before{background:var(--primary)}
+body[data-mode="investor"] .nav-group-label{color:var(--dim)}
+body[data-mode="investor"] .sidebar-footer{color:var(--muted);border-top:1px solid var(--line)}
+
+/* Cards */
+body[data-mode="investor"] .card,
+body[data-mode="investor"] .snap-card,
+body[data-mode="investor"] .map-card,
+body[data-mode="investor"] .info-card{
+  background:var(--surface);border:1px solid var(--line);
+  box-shadow:var(--shadow-sm);
 }
-body[data-mode="renter"] .search-bar svg{color:#6B6B68}
-body[data-mode="renter"] .mode-toggle{
-  background:#F1ECE0;border:1px solid #E5DFD2;
+body[data-mode="investor"] .card:hover,
+body[data-mode="investor"] .snap-card:hover{
+  border-color:var(--line-strong);box-shadow:var(--shadow-md);
 }
-body[data-mode="renter"] .mode-toggle button{color:#6B6B68}
-body[data-mode="renter"] .mode-toggle button:not(.active):hover{color:#1F2421}
-body[data-mode="renter"] .mode-toggle button.active{
-  background:#2F5D50;color:#FFFFFF;
-  box-shadow:0 0 0 1px rgba(47,93,80,0.4),0 2px 8px rgba(47,93,80,0.25);
+body[data-mode="investor"] .card-head{border-bottom:1px solid var(--line)}
+body[data-mode="investor"] .card-title{color:var(--ink)}
+body[data-mode="investor"] .card-title .pip{background:var(--primary)}
+body[data-mode="investor"] .card-sub,body[data-mode="investor"] .card-meta{color:var(--muted)}
+
+/* Chips */
+body[data-mode="investor"] .chip{background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+body[data-mode="investor"] .chip.good{background:var(--good-soft);color:var(--good);border-color:rgba(47,122,79,0.25)}
+body[data-mode="investor"] .chip.warn{background:var(--warn-soft);color:var(--warn);border-color:rgba(140,105,32,0.25)}
+body[data-mode="investor"] .chip.bad{background:var(--bad-soft);color:var(--bad);border-color:rgba(168,85,65,0.25)}
+body[data-mode="investor"] .chip.info{background:var(--info-soft);color:var(--info);border-color:rgba(74,123,139,0.3)}
+body[data-mode="investor"] .chip.teal{background:var(--primary-soft);color:var(--primary);border-color:rgba(47,93,80,0.25)}
+
+/* Map */
+body[data-mode="investor"] #map{background:#EDE7D7}
+body[data-mode="investor"] .leaflet-container{background:#EDE7D7 !important;font-family:var(--font-body) !important}
+body[data-mode="investor"] .leaflet-control-zoom{
+  border:1px solid var(--line) !important;background:rgba(255,255,255,0.95);
+  backdrop-filter:blur(8px);border-radius:8px !important;overflow:hidden;
 }
-body[data-mode="renter"] .icon-btn{
-  background:#FFFFFF;border:1px solid #E5DFD2;color:#6B6B68;
+body[data-mode="investor"] .leaflet-control-zoom a{
+  background:transparent !important;color:var(--muted) !important;
+  border-bottom:1px solid var(--line) !important;
 }
-body[data-mode="renter"] .icon-btn:hover{color:#2F5D50;border-color:#D2C9B7}
-body[data-mode="renter"] .icon-btn .dot{
-  background:#C4633A;box-shadow:0 0 0 2px #FFFFFF,0 0 8px rgba(196,99,58,0.4);
+body[data-mode="investor"] .leaflet-control-zoom a:hover{color:var(--primary) !important;background:var(--surface-2) !important}
+body[data-mode="investor"] .leaflet-control-attribution{
+  background:rgba(255,255,255,0.85) !important;color:var(--muted) !important;
 }
-body[data-mode="renter"] .avatar{
-  background:linear-gradient(135deg,#2F5D50,#C4633A);
-  color:#FFFFFF;
-  box-shadow:0 0 0 2px #F7F5EF,0 0 0 3px rgba(47,93,80,0.25);
+body[data-mode="investor"] .leaflet-control-attribution a{color:var(--ink-soft) !important}
+body[data-mode="investor"] .leaflet-popup-content-wrapper{
+  background:var(--surface) !important;color:var(--ink) !important;
+  border:1px solid var(--line-strong) !important;box-shadow:var(--shadow-lg) !important;
+}
+body[data-mode="investor"] .leaflet-popup-tip{background:var(--surface) !important;border:1px solid var(--line-strong) !important}
+body[data-mode="investor"] .popup-row{color:var(--muted)}
+body[data-mode="investor"] .popup-row b{color:var(--ink)}
+
+body[data-mode="investor"] .station-marker{
+  background:linear-gradient(135deg,var(--primary),var(--primary-hover));
+  color:#fff;
+  box-shadow:0 0 0 2px rgba(255,255,255,0.95),0 0 12px var(--primary-glow);
+}
+body[data-mode="investor"] .area-marker{
+  background:rgba(255,255,255,0.95);backdrop-filter:blur(4px);
+  border:1.5px solid var(--primary);color:var(--primary);
+  box-shadow:var(--shadow-sm);
+}
+body[data-mode="investor"] .map-pill{
+  background:rgba(255,255,255,0.92);border:1px solid var(--line);color:var(--ink-soft);
+}
+body[data-mode="investor"] .map-pill svg{color:var(--primary)}
+body[data-mode="investor"] .map-control-btn{
+  background:rgba(255,255,255,0.92);border:1px solid var(--line);color:var(--muted);
+}
+body[data-mode="investor"] .map-control-btn:hover{color:var(--ink);border-color:var(--line-strong)}
+body[data-mode="investor"] .map-control-btn.active{
+  color:var(--primary);background:var(--primary-soft);border-color:rgba(47,93,80,0.25);
+}
+body[data-mode="investor"] .map-legend{
+  background:rgba(255,255,255,0.92);border:1px solid var(--line);color:var(--muted);
+}
+body[data-mode="investor"] .legend-bar{
+  background:linear-gradient(90deg,#4A7B8B 0%,#5C9685 30%,#2F5D50 50%,#C4633A 75%,#A85541 100%);
 }
 
-/* Brand text swap */
-.brand-investor,.brand-renter{display:inline-flex;flex-direction:column}
-body[data-mode="renter"] .brand-investor{display:none}
-body[data-mode="investor"] .brand-renter{display:none}
-.brand-renter .by{font-weight:400;font-size:11px;opacity:0.6;margin-left:4px}
+/* Range track for snapshot/area gauges */
+body[data-mode="investor"] .range-track{
+  background:linear-gradient(90deg,#4A7B8B 0%,#5C9685 25%,#2F5D50 50%,#C4633A 75%,#A85541 100%);
+}
+body[data-mode="investor"] .range-marker{
+  background:var(--ink);box-shadow:0 0 0 2px var(--surface),0 0 8px rgba(31,36,33,0.2);
+}
+body[data-mode="investor"] .range-baseline{background:rgba(31,36,33,0.4)}
 
-/* In renter mode, renter view spans full width below topbar (no investor sidebar) */
-body[data-mode="renter"] #renter-view{
-  padding-top:64px; /* space for topbar */
+/* Quality stack & data quality */
+body[data-mode="investor"] .quality-stack{background:var(--surface-2)}
+
+/* Pulse for hero — sage tinted */
+@keyframes spaPulse{
+  0%{box-shadow:0 0 0 0 rgba(47,93,80,0.5)}
+  70%{box-shadow:0 0 0 8px rgba(47,93,80,0)}
+  100%{box-shadow:0 0 0 0 rgba(47,93,80,0)}
+}
+body[data-mode="investor"] .hero-eyebrow .pulse{
+  background:var(--primary);animation:spaPulse 2s infinite;
 }
 
-/* Hide renter's own site-header — the unified topbar replaces it */
-body[data-mode="renter"] #renter-view .site-header{display:none}
+/* Section eyebrow */
+body[data-mode="investor"] .sec-eyebrow{color:var(--primary)}
+body[data-mode="investor"] .sec-eyebrow::before{background:var(--primary)}
+body[data-mode="investor"] .sec-title{color:var(--ink)}
+body[data-mode="investor"] .sec-desc{color:var(--ink-soft)}
+body[data-mode="investor"] .sec-action{
+  background:var(--surface);color:var(--muted);border:1px solid var(--line);
+}
+body[data-mode="investor"] .sec-action:hover{color:var(--primary);border-color:var(--line-strong)}
 
-/* Hide investor's menu-trigger in renter mode — its handler is for investor sidebar */
-body[data-mode="renter"] .menu-trigger{display:none !important}
+/* Project cards */
+body[data-mode="investor"] .proj-card{
+  background:var(--surface);border:1px solid var(--line);
+}
+body[data-mode="investor"] .proj-card:hover{
+  border-color:var(--line-strong);box-shadow:var(--shadow-md);
+}
+body[data-mode="investor"] .proj-img{background:var(--surface-2)}
+body[data-mode="investor"] .proj-tag{
+  background:rgba(255,255,255,0.92);color:var(--primary);
+  border:1px solid rgba(47,93,80,0.25);
+}
+body[data-mode="investor"] .proj-name{color:var(--ink)}
+body[data-mode="investor"] .proj-meta{color:var(--muted)}
+body[data-mode="investor"] .proj-stat .l{color:var(--dim)}
+body[data-mode="investor"] .proj-stat .v{color:var(--ink)}
+body[data-mode="investor"] .proj-stat .v.up{color:var(--good)}
+body[data-mode="investor"] .proj-stat .v.down{color:var(--bad)}
 
-/* Renter's sticky mobile filter bar should sit BELOW the topbar */
-body[data-mode="renter"] .mobile-filter-bar{top:64px}
+/* Tools tabs */
+body[data-mode="investor"] .tools-tabs{
+  background:var(--surface);border:1px solid var(--line);
+}
+body[data-mode="investor"] .tools-tabs button{color:var(--muted)}
+body[data-mode="investor"] .tools-tabs button:hover{color:var(--ink)}
+body[data-mode="investor"] .tools-tabs button.active{
+  background:var(--primary-soft);color:var(--primary);
+}
 
-/* Renter's filter sidebar drawer top offset on mobile */
-body[data-mode="renter"] #r-sidebar{top:64px}
+/* Calculator forms */
+body[data-mode="investor"] .input-wrap input,
+body[data-mode="investor"] .input-wrap select{
+  background:var(--bg);border:1px solid var(--line);color:var(--ink);
+}
+body[data-mode="investor"] .input-wrap input:focus,
+body[data-mode="investor"] .input-wrap select:focus{
+  border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft);
+}
+body[data-mode="investor"] .input-suffix{color:var(--dim)}
+body[data-mode="investor"] .field label{color:var(--ink-soft)}
+body[data-mode="investor"] .field label .help{color:var(--dim)}
+body[data-mode="investor"] .range-input{background:var(--surface-2)}
+body[data-mode="investor"] .range-input::-webkit-slider-thumb{
+  background:var(--primary);border:2px solid var(--surface);
+  box-shadow:0 0 0 1px var(--primary),0 0 12px var(--primary-glow);
+}
+body[data-mode="investor"] .range-input::-moz-range-thumb{
+  background:var(--primary);border:2px solid var(--surface);
+}
+body[data-mode="investor"] .range-display{color:var(--muted)}
+body[data-mode="investor"] .calc-result{
+  background:
+    radial-gradient(400px 200px at 100% 0%,var(--primary-soft),transparent 70%),
+    var(--surface);
+  border-left:1px solid var(--line);
+}
+body[data-mode="investor"] .result-headline .label{color:var(--muted)}
+body[data-mode="investor"] .result-headline .value{
+  background:linear-gradient(135deg,var(--primary) 0%,var(--accent) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+body[data-mode="investor"] .result-headline .unit{color:var(--muted)}
+body[data-mode="investor"] .result-row{border-bottom:1px solid var(--line)}
+body[data-mode="investor"] .result-row .l{color:var(--muted)}
+body[data-mode="investor"] .result-row .v{color:var(--ink)}
+body[data-mode="investor"] .result-row .v.up{color:var(--good)}
+body[data-mode="investor"] .result-row .v.down{color:var(--bad)}
+body[data-mode="investor"] .result-note{
+  background:var(--surface-3);border:1px solid var(--line);color:var(--muted);
+}
+body[data-mode="investor"] .result-note svg{color:var(--warn)}
 
-/* ============ TENANT CSS (scoped to renter mode) ============ */
+/* Buttons */
+body[data-mode="investor"] .btn-primary{
+  background:var(--primary);color:#fff;
+  box-shadow:0 0 0 1px rgba(47,93,80,0.2);
+}
+body[data-mode="investor"] .btn-primary:hover{
+  background:var(--primary-hover);
+  box-shadow:0 0 0 1px rgba(47,93,80,0.3),0 4px 16px rgba(47,93,80,0.18);
+}
+body[data-mode="investor"] .btn-ghost{
+  background:var(--surface);color:var(--ink-soft);border:1px solid var(--line);
+}
+body[data-mode="investor"] .btn-ghost:hover{
+  background:var(--surface-2);color:var(--ink);border-color:var(--line-strong);
+}
 
-  body[data-mode="renter"] {
-    --bg: #F7F5EF;
-    --surface: #FFFFFF;
-    --surface-2: #F1ECE0;
-    --ink: #1F2421;
-    --ink-soft: #3F4744;
-    --muted: #6B6B68;
-    --line: #E5DFD2;
-    --line-strong: #D2C9B7;
-    --primary: #2F5D50;
-    --primary-hover: #234A40;
-    --primary-soft: #E6EFEB;
-    --accent: #C4633A;
-    --accent-soft: #FBE8DC;
-    --good: #2F5D50;
-    --good-bg: #E6EFEB;
-    --warn: #8C6920;
-    --warn-bg: #FBF1D6;
-    --bad: #A85541;
-    --bad-bg: #F4DDD8;
-    --shadow-sm: 0 1px 2px rgba(31, 36, 33, 0.04), 0 1px 3px rgba(31, 36, 33, 0.05);
-    --shadow-md: 0 4px 14px rgba(31, 36, 33, 0.06), 0 2px 4px rgba(31, 36, 33, 0.04);
-    --shadow-lg: 0 12px 32px rgba(31, 36, 33, 0.10), 0 4px 8px rgba(31, 36, 33, 0.06);
-  }
+/* Portfolio table */
+body[data-mode="investor"] .port-table thead th{
+  background:var(--surface-2);color:var(--muted);border-bottom:1px solid var(--line);
+}
+body[data-mode="investor"] .port-table tbody td{
+  border-bottom:1px solid var(--line);color:var(--ink-soft);
+}
+body[data-mode="investor"] .port-table tbody tr:hover{background:var(--surface-2)}
+body[data-mode="investor"] .port-table tbody td.num{color:var(--ink)}
+body[data-mode="investor"] .port-table tbody td input{
+  color:var(--ink) !important;
+}
+body[data-mode="investor"] .port-totals{border-top:1px solid var(--line)}
+body[data-mode="investor"] .port-totals > div{border-right:1px solid var(--line)}
+body[data-mode="investor"] .port-totals .l{color:var(--dim)}
+body[data-mode="investor"] .port-totals .v{color:var(--ink)}
 
-  body[data-mode="renter"] * { box-sizing: border-box; }
+/* Lens / review cards */
+body[data-mode="investor"] .review-rating{color:var(--ink)}
+body[data-mode="investor"] .review-rating .out{color:var(--muted)}
+body[data-mode="investor"] .stars svg{color:var(--accent)}
+body[data-mode="investor"] .bar-row .track{background:var(--surface-2)}
+body[data-mode="investor"] .bar-row .fill{background:linear-gradient(90deg,var(--primary-hover),var(--primary))}
+body[data-mode="investor"] .bar-row .l,body[data-mode="investor"] .bar-row .pct{color:var(--muted)}
+body[data-mode="investor"] .context-item{
+  background:var(--surface-3);border:1px solid var(--line);
+}
+body[data-mode="investor"] .context-icon{
+  background:var(--primary-soft);color:var(--primary);
+}
+body[data-mode="investor"] .context-item h5{color:var(--ink)}
+body[data-mode="investor"] .context-item p{color:var(--muted)}
+body[data-mode="investor"] .context-item .stat{color:var(--primary)}
+body[data-mode="investor"] .feedback-list{max-height:400px;overflow-y:auto}
+body[data-mode="investor"] .feedback-item{border-bottom:1px solid var(--line)}
+body[data-mode="investor"] .feedback-author{color:var(--muted)}
+body[data-mode="investor"] .fb-dot{background:var(--primary)}
+body[data-mode="investor"] .feedback-source{color:var(--dim)}
+body[data-mode="investor"] .feedback-text{color:var(--ink-soft)}
 
-  body[data-mode="renter"], body[data-mode="renter"] {
-    margin: 0;
-    padding: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: 'IBM Plex Sans Thai', 'Bai Jamjuree', system-ui, sans-serif;
-    font-size: 15px;
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-  }
+/* Charts — body uses --line for grids; text uses muted/dim. Already done via shim */
+body[data-mode="investor"] .chart-svg text{fill:var(--muted)}
 
-  body[data-mode="renter"] h1, body[data-mode="renter"] h2, body[data-mode="renter"] h3, body[data-mode="renter"] h4 {
-    font-family: 'Bai Jamjuree', 'IBM Plex Sans Thai', sans-serif;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    color: var(--ink);
-    margin: 0;
-  }
+/* DOM bars */
+body[data-mode="investor"] .dom-row .name{color:var(--ink-soft)}
+body[data-mode="investor"] .dom-row .track{background:var(--surface-2)}
+body[data-mode="investor"] .dom-row .fill{background:linear-gradient(90deg,var(--primary-hover),var(--primary))}
+body[data-mode="investor"] .dom-row .num{color:var(--ink)}
 
-  body[data-mode="renter"] button {
-    font-family: inherit;
-    cursor: pointer;
-    border: none;
-    background: none;
-    color: inherit;
-  }
+/* Notice banner (warn) */
+body[data-mode="investor"] .notice-banner{
+  background:var(--warn-soft);border:1px solid rgba(140,105,32,0.25);color:var(--warn);
+}
+body[data-mode="investor"] .notice-banner b{color:var(--warn)}
 
-  body[data-mode="renter"] input, body[data-mode="renter"] select {
-    font-family: inherit;
-    font-size: inherit;
-    color: var(--ink);
-  }
+/* Info cards (legal/methodology) */
+body[data-mode="investor"] .info-card h4 svg{color:var(--primary)}
+body[data-mode="investor"] .info-card h4{color:var(--ink)}
+body[data-mode="investor"] .info-card p{color:var(--muted)}
+body[data-mode="investor"] .info-card li{color:var(--muted)}
+body[data-mode="investor"] .info-card li::before{background:var(--primary)}
 
-  /* ============ HEADER ============ */
-  body[data-mode="renter"] .site-header {
-    background: var(--surface);
-    border-bottom: 1px solid var(--line);
-  }
-  body[data-mode="renter"] .header-top {
-    max-width: 1240px;
-    margin: 0 auto;
-    padding: 24px 24px 16px;
-    text-align: center;
-  }
-  body[data-mode="renter"] .brand-mark-row {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-  }
-  body[data-mode="renter"] .brand-mark {
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    background: var(--primary);
-    color: #fff;
-    display: grid;
-    place-items: center;
-    font-family: 'Bai Jamjuree', sans-serif;
-    font-weight: 700;
-    font-size: 20px;
-    letter-spacing: -0.02em;
-  }
-  body[data-mode="renter"] .brand-name {
-    font-family: 'Bai Jamjuree', sans-serif;
-    font-weight: 600;
-    font-size: 32px;
-    color: var(--ink);
-    letter-spacing: -0.02em;
-    text-align: left;
-    line-height: 1.1;
-  }
-  body[data-mode="renter"] .brand-name .by {
-    color: var(--muted);
-    font-weight: 400;
-    font-size: 14px;
-    margin-left: 6px;
-  }
-  body[data-mode="renter"] .brand-tag {
-    color: var(--muted);
-    font-size: 14px;
-    margin-top: 4px;
-    text-align: left;
-  }
+/* Contact card */
+body[data-mode="investor"] .contact-card{
+  background:
+    radial-gradient(500px 250px at 100% 0%, var(--primary-soft), transparent 60%),
+    var(--surface);
+  border:1px solid var(--line);
+}
+body[data-mode="investor"] .contact-card h3{color:var(--ink)}
+body[data-mode="investor"] .contact-card p{color:var(--muted)}
 
-  body[data-mode="renter"] .lens-nav {
-    max-width: 1240px;
-    margin: 0 auto;
-    padding: 0 24px 16px;
-    display: flex;
-    justify-content: center;
-    gap: 4px;
-  }
-  body[data-mode="renter"] .lens-nav-inner {
-    display: inline-flex;
-    gap: 4px;
-    background: var(--surface-2);
-    padding: 4px;
-    border-radius: 999px;
-  }
-  body[data-mode="renter"] .lens-btn {
-    padding: 8px 18px;
-    border-radius: 999px;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--ink-soft);
-    transition: all 0.15s ease;
-    white-space: nowrap;
-  }
-  body[data-mode="renter"] .lens-btn:hover { color: var(--ink); }
-  body[data-mode="renter"] .lens-btn.active {
-    background: var(--surface);
-    color: var(--primary);
-    box-shadow: var(--shadow-sm);
-  }
+/* Footer (investor) */
+body[data-mode="investor"] .footer{
+  border-top:1px solid var(--line);color:var(--muted);
+}
+body[data-mode="investor"] .footer a{color:var(--ink-soft)}
+body[data-mode="investor"] .footer a:hover{color:var(--primary)}
 
-  /* ============ MAIN LAYOUT ============ */
-  body[data-mode="renter"] .layout {
-    max-width: 1240px;
-    margin: 0 auto;
-    padding: 24px 24px 60px;
-    display: grid;
-    grid-template-columns: 280px 1fr;
-    gap: 24px;
-    align-items: start;
-  }
+/* Sidebar overlay */
+body[data-mode="investor"] .sidebar-overlay{background:rgba(31,36,33,0.4)}
 
-  /* ============ SIDEBAR FILTER ============ */
-  body[data-mode="renter"] .sidebar {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 22px 22px 20px;
-    position: sticky;
-    top: 16px;
-    box-shadow: var(--shadow-sm);
-    max-height: calc(100vh - 32px);
-    overflow-y: auto;
-  }
-  body[data-mode="renter"] .sidebar-title {
-    font-family: 'Bai Jamjuree', sans-serif;
-    font-size: 18px;
-    font-weight: 600;
-    margin-bottom: 18px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding-bottom: 14px;
-    border-bottom: 1px solid var(--line);
-  }
-  body[data-mode="renter"] .sidebar-title::before {
-    content: "";
-    width: 4px;
-    height: 18px;
-    background: var(--primary);
-    border-radius: 2px;
-  }
+/* Hide investor's own topbar (we have unified one) */
+body[data-mode="investor"] #investor-view > .shell{padding-top:0}
 
-  body[data-mode="renter"] .filter-block { margin-bottom: 18px; }
-  body[data-mode="renter"] .filter-block:last-of-type { margin-bottom: 0; }
-  body[data-mode="renter"] .filter-block label.legend {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--ink-soft);
-    margin-bottom: 8px;
-    display: block;
-  }
+/* Specific snap-card head svg color */
+body[data-mode="investor"] .snap-head svg{color:var(--primary)}
 
-  body[data-mode="renter"] .price-inputs {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    gap: 6px;
-    align-items: center;
-  }
-  body[data-mode="renter"] .price-inputs input {
-    width: 100%;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 8px 10px;
-    font-size: 13px;
-    background: var(--surface);
-    outline: none;
-    transition: border-color 0.15s, box-shadow 0.15s;
-  }
-  body[data-mode="renter"] .price-inputs input:focus {
-    border-color: var(--primary);
-    box-shadow: 0 0 0 3px var(--primary-soft);
-  }
-  body[data-mode="renter"] .price-inputs .dash {
-    color: var(--muted);
-    font-size: 13px;
-    text-align: center;
-  }
-  body[data-mode="renter"] .price-hint {
-    font-size: 11px;
-    color: var(--muted);
-    margin-top: 6px;
-  }
+/* Bricolage shouldn't load another color */
+body[data-mode="investor"] .brand-name{color:var(--ink)}
 
-  /* Radio group */
-  body[data-mode="renter"] .radio-group { display: flex; flex-direction: column; gap: 4px; }
-  body[data-mode="renter"] .radio-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 8px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 13.5px;
-    color: var(--ink-soft);
-    transition: background 0.12s;
-  }
-  body[data-mode="renter"] .radio-row:hover { background: var(--surface-2); }
-  body[data-mode="renter"] .radio-row input[type="radio"] {
-    appearance: none;
-    -webkit-appearance: none;
-    width: 16px;
-    height: 16px;
-    border: 1.5px solid var(--line-strong);
-    border-radius: 999px;
-    margin: 0;
-    cursor: pointer;
-    position: relative;
-    flex-shrink: 0;
-    transition: border-color 0.15s;
-  }
-  body[data-mode="renter"] .radio-row input[type="radio"]:checked {
-    border-color: var(--primary);
-    border-width: 5px;
-  }
-  body[data-mode="renter"] .radio-row input[type="radio"]:checked + span {
-    color: var(--ink);
-    font-weight: 500;
-  }
+/* Pulse keyframe */
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(47,93,80,0.5)}
+  70%{box-shadow:0 0 0 8px rgba(47,93,80,0)}
+  100%{box-shadow:0 0 0 0 rgba(47,93,80,0)}
+}
 
-  /* Checkbox row */
-  body[data-mode="renter"] .check-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 13.5px;
-    color: var(--ink-soft);
-    transition: background 0.12s;
-  }
-  body[data-mode="renter"] .check-row:hover { background: var(--surface-2); }
-  body[data-mode="renter"] .check-row input[type="checkbox"] {
-    appearance: none;
-    -webkit-appearance: none;
-    width: 17px;
-    height: 17px;
-    border: 1.5px solid var(--line-strong);
-    border-radius: 5px;
-    margin: 0;
-    cursor: pointer;
-    position: relative;
-    flex-shrink: 0;
-    transition: all 0.15s;
-  }
-  body[data-mode="renter"] .check-row input[type="checkbox"]:checked {
-    background: var(--primary);
-    border-color: var(--primary);
-  }
-  body[data-mode="renter"] .check-row input[type="checkbox"]:checked::after {
-    content: "";
-    position: absolute;
-    left: 4px;
-    top: 1px;
-    width: 5px;
-    height: 9px;
-    border: solid #fff;
-    border-width: 0 2px 2px 0;
-    transform: rotate(45deg);
-  }
+/* ================================ DARK GREEN THEME ================================ */
+.theme-toggle .icon-moon{display:none}
+body[data-theme="dark"] .theme-toggle .icon-sun{display:none}
+body[data-theme="dark"] .theme-toggle .icon-moon{display:block}
 
-  body[data-mode="renter"] .filter-divider {
-    border-top: 1px solid var(--line);
-    margin: 18px -22px;
-  }
+body[data-theme="dark"]{
+  /* base */
+  --bg:#0F1A16;
+  --surface:#182722;
+  --surface-2:#1F3128;
+  --surface-3:#253A2F;
+  --surface-canvas:#14201B;
+  --ink:#E8EDE5;
+  --ink-soft:#C2C9C0;
+  --muted:#7B847A;
+  --dim:#555C54;
+  --line:#28372F;
+  --line-strong:#3A4D42;
 
-  body[data-mode="renter"] .sidebar-actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-top: 4px;
-  }
-  body[data-mode="renter"] .btn-search, body[data-mode="renter"] .btn-reset {
-    padding: 11px 14px;
-    border-radius: 10px;
-    font-size: 14px;
-    font-weight: 500;
-    transition: all 0.15s;
-  }
-  body[data-mode="renter"] .btn-search {
-    background: var(--primary);
-    color: #fff;
-  }
-  body[data-mode="renter"] .btn-search:hover { background: var(--primary-hover); }
-  body[data-mode="renter"] .btn-reset {
-    background: var(--surface-2);
-    color: var(--ink-soft);
-  }
-  body[data-mode="renter"] .btn-reset:hover { background: var(--line); color: var(--ink); }
+  /* primary — mint that pops on dark green */
+  --primary:#5EEAD4;
+  --primary-hover:#2DD4BF;
+  --primary-soft:rgba(94,234,212,0.14);
+  --primary-glow:rgba(94,234,212,0.28);
 
-  /* ============ MAIN COLUMN ============ */
-  body[data-mode="renter"] .main-col { min-width: 0; }
+  /* accent — warm peach */
+  --accent:#FCA460;
+  --accent-soft:rgba(252,164,96,0.14);
 
-  body[data-mode="renter"] .search-bar {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 6px 6px 6px 18px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    box-shadow: var(--shadow-sm);
-    transition: box-shadow 0.2s, border-color 0.2s;
-    margin-bottom: 18px;
-  }
-  body[data-mode="renter"] .search-bar:focus-within {
-    border-color: var(--primary);
-    box-shadow: 0 0 0 4px var(--primary-soft);
-  }
-  body[data-mode="renter"] .search-bar .search-icon {
-    color: var(--muted);
-    font-size: 16px;
-    flex-shrink: 0;
-  }
-  body[data-mode="renter"] .search-bar input {
-    flex: 1;
-    border: none;
-    outline: none;
-    background: transparent;
-    padding: 12px 0;
-    font-size: 15px;
-  }
-  body[data-mode="renter"] .search-bar input::placeholder { color: var(--muted); }
+  /* semantic */
+  --good:#4ADE80;
+  --good-soft:rgba(74,222,128,0.14);
+  --warn:#FCD34D;
+  --warn-soft:rgba(252,211,77,0.12);
+  --bad:#F87171;
+  --bad-soft:rgba(248,113,113,0.14);
+  --info:#60D4E5;
+  --info-soft:rgba(96,212,229,0.12);
+  --violet:#C4B5FD;
+  --violet-soft:rgba(196,181,253,0.12);
 
-  body[data-mode="renter"] .results-header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 16px;
-  }
-  body[data-mode="renter"] .result-count {
-    font-family: 'Bai Jamjuree', sans-serif;
-    font-size: 18px;
-    font-weight: 600;
-  }
-  body[data-mode="renter"] .result-count .count-num { color: var(--primary); }
-  body[data-mode="renter"] .results-actions { display: flex; gap: 8px; align-items: center; }
-  body[data-mode="renter"] .sort-select {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    padding: 8px 30px 8px 14px;
-    font-size: 13px;
-    color: var(--ink-soft);
-    font-weight: 500;
-    cursor: pointer;
-    appearance: none;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%236B6B68' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
-    background-repeat: no-repeat;
-    background-position: right 12px center;
-  }
-  body[data-mode="renter"] .map-toggle {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    padding: 8px 14px;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--ink-soft);
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    transition: all 0.15s;
-  }
-  body[data-mode="renter"] .map-toggle:hover { background: var(--surface-2); border-color: var(--line-strong); }
+  /* shadows — deeper on dark */
+  --shadow-sm:0 1px 2px rgba(0,0,0,0.25),0 1px 3px rgba(0,0,0,0.3);
+  --shadow-md:0 4px 14px rgba(0,0,0,0.4),0 2px 4px rgba(0,0,0,0.3);
+  --shadow-lg:0 12px 32px rgba(0,0,0,0.5),0 4px 8px rgba(0,0,0,0.3);
 
-  /* ============ LISTING CARDS ============ */
-  body[data-mode="renter"] .listings {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-  }
+  /* shims for investor */
+  --bg-base:var(--bg);
+  --bg-canvas:var(--surface-canvas);
+  --bg-surface:var(--surface);
+  --bg-surface-2:var(--surface-2);
+  --bg-surface-3:var(--surface-3);
+  --bg-elevated:var(--surface-2);
+  --border:var(--line);
+  --border-strong:var(--line-strong);
+  --border-glow:rgba(94,234,212,0.18);
+  --text-primary:var(--ink);
+  --text-secondary:var(--ink-soft);
+  --text-muted:var(--muted);
+  --text-dim:var(--dim);
+  --teal:var(--primary);
+  --teal-strong:var(--primary);
+  --teal-dim:var(--primary-hover);
+  --teal-soft:var(--primary-soft);
+  --teal-glow:var(--primary-glow);
 
-  body[data-mode="renter"] .card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-    cursor: pointer;
-  }
-  body[data-mode="renter"] .card:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
-    border-color: var(--line-strong);
-  }
+  background-image:
+    radial-gradient(900px 500px at 90% -10%, rgba(94,234,212,0.06), transparent 60%),
+    radial-gradient(700px 400px at -5% 30%, rgba(252,164,96,0.04), transparent 60%);
+}
 
-  body[data-mode="renter"] .card-image {
-    aspect-ratio: 16 / 10;
-    background: var(--surface-2);
-    background-size: cover;
-    background-position: center;
-    position: relative;
-  }
-  body[data-mode="renter"] .available-pill {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    background: rgba(255,255,255,0.95);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    border-radius: 999px;
-    padding: 5px 10px;
-    font-size: 11.5px;
-    font-weight: 500;
-    color: var(--ink);
-  }
-  body[data-mode="renter"] .available-pill.fresh {
-    background: var(--primary);
-    color: #fff;
-  }
+/* Topbar dark adjustments */
+body[data-theme="dark"] .topbar{
+  background:rgba(15,26,22,0.85);
+  border-bottom:1px solid var(--line);
+}
+body[data-theme="dark"] .topbar .brand-name{color:var(--ink)}
+body[data-theme="dark"] .topbar .brand-tag{color:var(--muted)}
+body[data-theme="dark"] .topbar .brand-mark{
+  background:linear-gradient(135deg,var(--primary) 0%,var(--primary-hover) 100%);
+  color:#0F1A16;
+  box-shadow:0 0 0 1px rgba(94,234,212,0.3),0 4px 14px rgba(94,234,212,0.2);
+}
+body[data-theme="dark"] .search-bar input{background:var(--surface);border-color:var(--line);color:var(--ink)}
+body[data-theme="dark"] .search-bar input:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+body[data-theme="dark"] .search-bar input::placeholder{color:var(--dim)}
+body[data-theme="dark"] .search-bar svg{color:var(--muted)}
+body[data-theme="dark"] .mode-toggle{background:var(--surface);border-color:var(--line)}
+body[data-theme="dark"] .mode-toggle button{color:var(--muted)}
+body[data-theme="dark"] .mode-toggle button:not(.active):hover{color:var(--ink)}
+body[data-theme="dark"] .mode-toggle button.active{
+  background:linear-gradient(180deg,var(--primary),var(--primary-hover));
+  color:#062A24;
+  box-shadow:0 0 0 1px rgba(94,234,212,0.3),0 2px 8px rgba(94,234,212,0.2);
+}
+body[data-theme="dark"] .icon-btn{
+  background:var(--surface);border-color:var(--line);color:var(--muted);
+}
+body[data-theme="dark"] .icon-btn:hover{color:var(--primary);border-color:var(--line-strong)}
+body[data-theme="dark"] .icon-btn .dot{
+  background:var(--accent);box-shadow:0 0 0 2px var(--surface);
+}
+body[data-theme="dark"] .avatar{
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  color:#0F1A16;
+  box-shadow:0 0 0 2px var(--bg);
+}
 
-  body[data-mode="renter"] .card-body {
-    padding: 14px 16px 16px;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-  }
-  body[data-mode="renter"] .card-title {
-    font-family: 'Bai Jamjuree', sans-serif;
-    font-size: 16px;
-    font-weight: 600;
-    line-height: 1.3;
-    margin-bottom: 4px;
-  }
-  body[data-mode="renter"] .card-area {
-    font-size: 13px;
-    color: var(--muted);
-    margin-bottom: 12px;
-  }
-  body[data-mode="renter"] .card-area .station {
-    color: var(--ink-soft);
-    font-weight: 500;
-  }
+/* Scrollbar dark */
+body[data-theme="dark"] ::-webkit-scrollbar-track{background:var(--bg)}
+body[data-theme="dark"] ::-webkit-scrollbar-thumb{background:var(--line-strong);border-color:var(--bg)}
+body[data-theme="dark"] ::-webkit-scrollbar-thumb:hover{background:var(--muted)}
 
-  body[data-mode="renter"] .card-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    font-size: 12px;
-    color: var(--ink-soft);
-    margin-bottom: 12px;
-  }
-  body[data-mode="renter"] .card-meta .meta {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-  }
-  body[data-mode="renter"] .card-meta .meta .icon {
-    font-size: 13px;
-    line-height: 1;
-  }
+/* ============ DARK — INVESTOR-VIEW SPECIFIC ============ */
+body[data-theme="dark"][data-mode="investor"] .hero{
+  background:
+    radial-gradient(800px 300px at 90% 0%, rgba(94,234,212,0.10), transparent 60%),
+    radial-gradient(600px 300px at 0% 100%, rgba(252,164,96,0.06), transparent 70%),
+    var(--surface);
+  border-color:var(--line);
+}
+body[data-theme="dark"][data-mode="investor"] .hero h1{color:var(--ink)}
+body[data-theme="dark"][data-mode="investor"] .hero h1 .accent{
+  background:linear-gradient(135deg,var(--primary) 0%,var(--accent) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+body[data-theme="dark"][data-mode="investor"] .hero-eyebrow{
+  background:var(--primary-soft);border-color:rgba(94,234,212,0.25);color:var(--primary);
+}
+body[data-theme="dark"][data-mode="investor"] .hero-stat .value{color:var(--ink)}
 
-  body[data-mode="renter"] .card-emoji-row {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 12px;
-  }
-  body[data-mode="renter"] .card-emoji-row .ei {
-    width: 30px;
-    height: 30px;
-    display: grid;
-    place-items: center;
-    border-radius: 8px;
-    background: var(--surface-2);
-    font-size: 15px;
-    position: relative;
-  }
-  body[data-mode="renter"] .card-emoji-row .ei.no {
-    opacity: 0.45;
-    background: transparent;
-    border: 1px dashed var(--line-strong);
-  }
-  body[data-mode="renter"] .card-emoji-row .ei.no::after {
-    content: "";
-    position: absolute;
-    inset: 4px;
-    background-image: linear-gradient(135deg, transparent calc(50% - 1px), var(--bad) calc(50% - 1px), var(--bad) calc(50% + 1px), transparent calc(50% + 1px));
-    border-radius: 4px;
-  }
+/* Sidebar */
+body[data-theme="dark"][data-mode="investor"] .sidebar{
+  background:var(--surface);border-right-color:var(--line);
+}
+body[data-theme="dark"][data-mode="investor"] .nav-item{color:var(--muted)}
+body[data-theme="dark"][data-mode="investor"] .nav-item:hover{color:var(--ink);background:var(--surface-2)}
+body[data-theme="dark"][data-mode="investor"] .nav-item.active{color:var(--primary);background:var(--primary-soft)}
+body[data-theme="dark"][data-mode="investor"] .nav-item.active::before{background:var(--primary)}
 
-  body[data-mode="renter"] .card-bottom {
-    margin-top: auto;
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 10px;
-    padding-top: 10px;
-    border-top: 1px dashed var(--line);
-  }
-  body[data-mode="renter"] .card-price {
-    display: flex;
-    align-items: baseline;
-    gap: 3px;
-  }
-  body[data-mode="renter"] .card-price .v {
-    font-family: 'Bai Jamjuree', sans-serif;
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--ink);
-    letter-spacing: -0.02em;
-  }
-  body[data-mode="renter"] .card-price .u {
-    font-size: 12px;
-    color: var(--muted);
-  }
-  body[data-mode="renter"] .card-cta {
-    background: var(--primary);
-    color: #fff;
-    padding: 8px 14px;
-    border-radius: 999px;
-    font-size: 12.5px;
-    font-weight: 500;
-    transition: background 0.15s;
-  }
-  body[data-mode="renter"] .card-cta:hover { background: var(--primary-hover); }
+/* Cards */
+body[data-theme="dark"] .card,
+body[data-theme="dark"] .snap-card,
+body[data-theme="dark"] .map-card,
+body[data-theme="dark"] .info-card,
+body[data-theme="dark"] .proj-card{
+  background:var(--surface);border-color:var(--line);
+  box-shadow:var(--shadow-sm);
+}
+body[data-theme="dark"] .card:hover,
+body[data-theme="dark"] .snap-card:hover,
+body[data-theme="dark"] .proj-card:hover{
+  border-color:var(--line-strong);box-shadow:var(--shadow-md);
+}
 
-  /* ============ EMPTY STATE ============ */
-  body[data-mode="renter"] .empty-state {
-    grid-column: 1 / -1;
-    text-align: center;
-    padding: 60px 24px;
-    color: var(--muted);
-    background: var(--surface);
-    border: 1px dashed var(--line);
-    border-radius: 14px;
-  }
-  body[data-mode="renter"] .empty-state .e-icon { font-size: 36px; margin-bottom: 10px; }
-  body[data-mode="renter"] .empty-state h3 { color: var(--ink); margin-bottom: 6px; font-size: 17px; }
+/* Map dark */
+body[data-theme="dark"] #map{background:#0A1310}
+body[data-theme="dark"] .leaflet-container{background:#0A1310 !important}
+body[data-theme="dark"] .leaflet-control-zoom{
+  border-color:var(--line) !important;background:rgba(24,39,34,0.9);
+}
+body[data-theme="dark"] .leaflet-control-zoom a{
+  color:var(--muted) !important;border-bottom-color:var(--line) !important;
+}
+body[data-theme="dark"] .leaflet-control-zoom a:hover{
+  color:var(--primary) !important;background:var(--surface-2) !important;
+}
+body[data-theme="dark"] .leaflet-control-attribution{
+  background:rgba(24,39,34,0.85) !important;color:var(--muted) !important;
+}
+body[data-theme="dark"] .leaflet-popup-content-wrapper{
+  background:var(--surface) !important;color:var(--ink) !important;border-color:var(--line-strong) !important;
+}
+body[data-theme="dark"] .leaflet-popup-tip{background:var(--surface) !important;border-color:var(--line-strong) !important}
+body[data-theme="dark"] .map-pill{
+  background:rgba(24,39,34,0.9);border-color:var(--line);color:var(--ink-soft);
+}
+body[data-theme="dark"] .map-control-btn{
+  background:rgba(24,39,34,0.9);border-color:var(--line);color:var(--muted);
+}
+body[data-theme="dark"] .map-control-btn:hover{color:var(--ink);border-color:var(--line-strong)}
+body[data-theme="dark"] .map-control-btn.active{
+  color:var(--primary);background:var(--primary-soft);border-color:rgba(94,234,212,0.3);
+}
+body[data-theme="dark"] .map-legend{
+  background:rgba(24,39,34,0.9);border-color:var(--line);color:var(--muted);
+}
+body[data-theme="dark"] .area-marker{
+  background:rgba(24,39,34,0.92);border-color:var(--primary);color:var(--primary);
+}
+body[data-theme="dark"] .station-marker{
+  background:linear-gradient(135deg,var(--primary),var(--primary-hover));
+  color:#0F1A16;
+  box-shadow:0 0 0 2px rgba(15,26,22,0.95),0 0 12px var(--primary-glow);
+}
 
-  /* ============ MODAL ============ */
-  body[data-mode="renter"] .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(31, 36, 33, 0.5);
-    backdrop-filter: blur(4px);
-    z-index: 100;
-    display: none;
-    align-items: flex-start;
-    justify-content: center;
-    padding: 40px 16px;
-    overflow-y: auto;
-  }
-  body[data-mode="renter"] .modal-backdrop.open { display: flex; }
-  body[data-mode="renter"] .modal {
-    background: var(--surface);
-    border-radius: 18px;
-    max-width: 820px;
-    width: 100%;
-    box-shadow: var(--shadow-lg);
-    position: relative;
-    overflow: hidden;
-    animation: modalIn 0.25s cubic-bezier(0.2, 0.8, 0.3, 1);
-  }
-  @keyframes modalIn {
-    from { transform: translateY(20px) scale(0.98); opacity: 0; }
-    to { transform: translateY(0) scale(1); opacity: 1; }
-  }
-  body[data-mode="renter"] .modal-close {
-    position: absolute;
-    top: 14px;
-    right: 14px;
-    width: 36px;
-    height: 36px;
-    border-radius: 999px;
-    background: rgba(255,255,255,0.95);
-    backdrop-filter: blur(8px);
-    box-shadow: var(--shadow-sm);
-    display: grid;
-    place-items: center;
-    z-index: 10;
-    font-size: 18px;
-    color: var(--ink);
-    transition: background 0.15s;
-  }
-  body[data-mode="renter"] .modal-close:hover { background: #fff; }
+/* Range marker on dark */
+body[data-theme="dark"] .range-marker{
+  background:#fff;box-shadow:0 0 0 2px var(--surface),0 0 8px rgba(255,255,255,0.5);
+}
+body[data-theme="dark"] .range-baseline{background:rgba(255,255,255,0.45)}
 
-  body[data-mode="renter"] .modal-photos {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
-    grid-template-rows: 1fr 1fr;
-    gap: 4px;
-    height: 320px;
-    background: var(--surface-2);
-  }
-  body[data-mode="renter"] .modal-photo {
-    background-size: cover;
-    background-position: center;
-    background-color: var(--surface-2);
-  }
-  body[data-mode="renter"] .modal-photo:nth-child(1) { grid-row: span 2; }
+/* Charts grid lines & text — investor JS uses literal #E5DFD2 for grids; we'll override via SVG attribute */
+body[data-theme="dark"] .chart-svg line{stroke:var(--line) !important}
+body[data-theme="dark"] .chart-svg text{fill:var(--muted) !important}
 
-  body[data-mode="renter"] .modal-content { padding: 24px 28px 28px; }
+/* Calc inputs dark */
+body[data-theme="dark"] .input-wrap input,
+body[data-theme="dark"] .input-wrap select{
+  background:var(--surface-canvas);border-color:var(--line);color:var(--ink);
+}
+body[data-theme="dark"] .input-wrap select option{background:var(--surface);color:var(--ink)}
+body[data-theme="dark"] .range-input{background:var(--surface-2)}
+body[data-theme="dark"] .calc-result{
+  background:radial-gradient(400px 200px at 100% 0%,var(--primary-soft),transparent 70%),var(--surface);
+}
+body[data-theme="dark"] .result-headline .value{
+  background:linear-gradient(135deg,var(--primary) 0%,var(--accent) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
 
-  body[data-mode="renter"] .modal-title {
-    font-family: 'Bai Jamjuree', sans-serif;
-    font-size: 24px;
-    font-weight: 600;
-    line-height: 1.2;
-    margin-bottom: 4px;
-  }
-  body[data-mode="renter"] .modal-area {
-    font-size: 14px;
-    color: var(--muted);
-    margin-bottom: 14px;
-  }
+/* Tools tabs dark */
+body[data-theme="dark"] .tools-tabs{background:var(--surface);border-color:var(--line)}
+body[data-theme="dark"] .tools-tabs button.active{
+  background:var(--primary-soft);color:var(--primary);
+}
 
-  body[data-mode="renter"] .modal-price-strip {
-    background: var(--primary-soft);
-    border-radius: 12px;
-    padding: 14px 16px;
-    margin-bottom: 22px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 10px;
-  }
-  body[data-mode="renter"] .modal-price-strip .v {
-    font-family: 'Bai Jamjuree', sans-serif;
-    font-size: 28px;
-    font-weight: 700;
-    color: var(--primary);
-    letter-spacing: -0.02em;
-  }
-  body[data-mode="renter"] .modal-price-strip .u {
-    color: var(--ink-soft);
-    font-size: 14px;
-    font-weight: 400;
-  }
-  body[data-mode="renter"] .modal-price-strip .deposit {
-    font-size: 12.5px;
-    color: var(--ink-soft);
-    text-align: right;
-  }
+/* Contact card dark */
+body[data-theme="dark"] .contact-card{
+  background:radial-gradient(500px 250px at 100% 0%, var(--primary-soft), transparent 60%),var(--surface);
+  border-color:var(--line);
+}
 
-  body[data-mode="renter"] .section-title {
-    font-family: 'Bai Jamjuree', sans-serif;
-    font-size: 15px;
-    font-weight: 600;
-    margin-bottom: 12px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  body[data-mode="renter"] .section-title::before {
-    content: "";
-    width: 3px;
-    height: 14px;
-    background: var(--primary);
-    border-radius: 2px;
-  }
-  body[data-mode="renter"] .modal-section { margin-bottom: 22px; }
+/* Notice banner dark */
+body[data-theme="dark"] .notice-banner{
+  background:rgba(252,211,77,0.08);border-color:rgba(252,211,77,0.25);color:var(--warn);
+}
+body[data-theme="dark"] .notice-banner b{color:var(--warn)}
 
-  body[data-mode="renter"] .icon-list {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6px 16px;
-  }
-  body[data-mode="renter"] .icon-list .row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 13.5px;
-    color: var(--ink-soft);
-    padding: 6px 0;
-  }
-  body[data-mode="renter"] .icon-list .row .em {
-    font-size: 18px;
-    width: 28px;
-    text-align: center;
-    flex-shrink: 0;
-  }
-  body[data-mode="renter"] .icon-list .row .lab { color: var(--muted); }
-  body[data-mode="renter"] .icon-list .row .val { color: var(--ink); font-weight: 500; margin-left: auto; text-align: right; }
+/* Buttons dark */
+body[data-theme="dark"] .btn-primary{
+  background:linear-gradient(180deg,var(--primary),var(--primary-hover));color:#062A24;
+}
+body[data-theme="dark"] .btn-ghost{
+  background:var(--surface-2);color:var(--ink-soft);border-color:var(--line);
+}
+body[data-theme="dark"] .btn-ghost:hover{background:var(--surface-3);color:var(--ink)}
 
-  body[data-mode="renter"] .policy-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-  }
-  body[data-mode="renter"] .policy-card {
-    background: var(--surface-2);
-    border-radius: 12px;
-    padding: 14px 10px;
-    text-align: center;
-    border: 1px solid var(--line);
-  }
-  body[data-mode="renter"] .policy-card .em {
-    font-size: 28px;
-    margin-bottom: 6px;
-    line-height: 1;
-  }
-  body[data-mode="renter"] .policy-card.no .em {
-    opacity: 0.4;
-    filter: grayscale(0.8);
-  }
-  body[data-mode="renter"] .policy-card .label {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--ink);
-    margin-bottom: 2px;
-  }
-  body[data-mode="renter"] .policy-card.no .label { color: var(--bad); }
-  body[data-mode="renter"] .policy-card.warn .label { color: var(--warn); }
-  body[data-mode="renter"] .policy-card.yes .label { color: var(--primary); }
-  body[data-mode="renter"] .policy-card .desc {
-    font-size: 11.5px;
-    color: var(--muted);
-    line-height: 1.4;
-  }
+/* Portfolio table inputs */
+body[data-theme="dark"] .port-table tbody td input{color:var(--ink) !important}
 
-  body[data-mode="renter"] .appliances-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  body[data-mode="renter"] .app-pill {
-    background: var(--surface-2);
-    border-radius: 999px;
-    padding: 5px 11px;
-    font-size: 12.5px;
-    color: var(--ink-soft);
-  }
+/* ============ DARK — RENTER VIEW SPECIFIC ============ */
+body[data-theme="dark"][data-mode="renter"] .filter-section,
+body[data-theme="dark"][data-mode="renter"] .price-inputs input,
+body[data-theme="dark"][data-mode="renter"] .search-input,
+body[data-theme="dark"][data-mode="renter"] .sort-select,
+body[data-theme="dark"][data-mode="renter"] #r-sidebar,
+body[data-theme="dark"][data-mode="renter"] .listings-card,
+body[data-theme="dark"][data-mode="renter"] .results-actions{
+  background:var(--surface);border-color:var(--line);
+}
+body[data-theme="dark"][data-mode="renter"] #r-sidebar,
+body[data-theme="dark"][data-mode="renter"] .listings-card{
+  border-color:var(--line);
+}
+body[data-theme="dark"][data-mode="renter"] .listings-card{
+  box-shadow:var(--shadow-sm);
+}
+body[data-theme="dark"][data-mode="renter"] .listings-card:hover{
+  border-color:var(--line-strong);box-shadow:var(--shadow-md);
+}
+body[data-theme="dark"][data-mode="renter"] .modal-content{
+  background:var(--surface);color:var(--ink);
+}
+body[data-theme="dark"][data-mode="renter"] .modal-backdrop{
+  background:rgba(0,0,0,0.7);
+}
+body[data-theme="dark"][data-mode="renter"] .filter-h{color:var(--muted)}
+body[data-theme="dark"][data-mode="renter"] .radio-row:hover{background:var(--surface-2)}
+body[data-theme="dark"][data-mode="renter"] .radio-row input:checked + span{color:var(--primary)}
+body[data-theme="dark"][data-mode="renter"] .price-inputs input,
+body[data-theme="dark"][data-mode="renter"] .search-input,
+body[data-theme="dark"][data-mode="renter"] .sort-select{
+  color:var(--ink);border-color:var(--line);
+}
+body[data-theme="dark"][data-mode="renter"] .price-inputs input:focus,
+body[data-theme="dark"][data-mode="renter"] .search-input:focus,
+body[data-theme="dark"][data-mode="renter"] .sort-select:focus{
+  border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft);
+}
+body[data-theme="dark"][data-mode="renter"] .btn-search{
+  background:var(--primary);color:#062A24;
+}
+body[data-theme="dark"][data-mode="renter"] .btn-reset{
+  background:var(--surface-2);color:var(--ink-soft);border-color:var(--line);
+}
+body[data-theme="dark"][data-mode="renter"] .btn-reset:hover{
+  background:var(--surface-3);
+}
+body[data-theme="dark"][data-mode="renter"] .available-pill{
+  background:rgba(15,26,22,0.85);color:var(--ink);
+}
+body[data-theme="dark"][data-mode="renter"] .available-pill.fresh{
+  background:var(--primary);color:#062A24;
+}
+body[data-theme="dark"][data-mode="renter"] .card-meta{color:var(--muted)}
+body[data-theme="dark"][data-mode="renter"] .card-amenities .a-no{
+  opacity:0.4;
+}
+body[data-theme="dark"][data-mode="renter"] .card-cta{
+  background:var(--primary-soft);color:var(--primary);border-color:rgba(94,234,212,0.25);
+}
+body[data-theme="dark"][data-mode="renter"] .card-cta:hover{
+  background:var(--primary);color:#062A24;
+}
+body[data-theme="dark"][data-mode="renter"] .price-row .v{color:var(--primary)}
+body[data-theme="dark"][data-mode="renter"] .empty-state h3{color:var(--ink)}
+body[data-theme="dark"][data-mode="renter"] .empty-state p{color:var(--muted)}
 
-  body[data-mode="renter"] .know-before {
-    background: var(--warn-bg);
-    border-radius: 12px;
-    padding: 14px 16px;
-  }
-  body[data-mode="renter"] .know-before .kb-title {
-    font-family: 'Bai Jamjuree', sans-serif;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--warn);
-    margin-bottom: 8px;
-  }
-  body[data-mode="renter"] .know-before ul {
-    margin: 0;
-    padding-left: 18px;
-    font-size: 13px;
-    color: var(--ink-soft);
-    line-height: 1.65;
-  }
-  body[data-mode="renter"] .know-before li { margin-bottom: 2px; }
+/* Renter footer dark */
+body[data-theme="dark"][data-mode="renter"] .site-footer{
+  background:var(--surface-canvas);border-top-color:var(--line);color:var(--muted);
+}
+body[data-theme="dark"][data-mode="renter"] .fb{color:var(--ink)}
 
-  body[data-mode="renter"] .area-cta {
-    margin-top: 14px;
-    padding: 14px 16px;
-    background: var(--primary-soft);
-    border: 1px dashed var(--primary);
-    border-radius: 12px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-  body[data-mode="renter"] .area-cta-text { flex: 1; min-width: 180px; }
-  body[data-mode="renter"] .area-cta-text strong {
-    font-family: 'Bai Jamjuree', sans-serif;
-    color: var(--primary);
-    font-size: 14px;
-    display: block;
-    margin-bottom: 2px;
-  }
-  body[data-mode="renter"] .area-cta-text span { font-size: 12.5px; color: var(--ink-soft); }
-  body[data-mode="renter"] .area-cta a {
-    background: var(--primary);
-    color: #fff;
-    padding: 8px 14px;
-    border-radius: 999px;
-    font-size: 12.5px;
-    font-weight: 500;
-    text-decoration: none;
-    white-space: nowrap;
-  }
-  body[data-mode="renter"] .area-cta a:hover { background: var(--primary-hover); }
+/* Modal close button */
+body[data-theme="dark"][data-mode="renter"] .modal-close{
+  background:rgba(15,26,22,0.85);color:var(--ink);
+}
 
-  body[data-mode="renter"] .contact-row {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin-top: 22px;
-  }
-  body[data-mode="renter"] .contact-btn {
-    padding: 13px 10px;
-    border-radius: 12px;
-    font-weight: 500;
-    font-size: 14px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    transition: all 0.15s;
-  }
-  body[data-mode="renter"] .contact-call { background: var(--primary); color: #fff; }
-  body[data-mode="renter"] .contact-call:hover { background: var(--primary-hover); }
-  body[data-mode="renter"] .contact-line { background: #06C755; color: #fff; }
-  body[data-mode="renter"] .contact-line:hover { background: #05a847; }
-  body[data-mode="renter"] .contact-msg { background: var(--surface-2); color: var(--ink); }
-  body[data-mode="renter"] .contact-msg:hover { background: var(--line); }
+/* Smooth theme transition */
+body, .topbar, .card, .snap-card, .map-card, .info-card, .proj-card,
+.sidebar, .input-wrap input, .input-wrap select, .icon-btn, .mode-toggle,
+.modal-content, .listings-card, #r-sidebar, .results-actions{
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
 
-  /* ============ FOOTER ============ */
-  body[data-mode="renter"] .site-footer {
-    border-top: 1px solid var(--line);
-    background: var(--surface);
-    padding: 24px;
-    text-align: center;
-    color: var(--muted);
-    font-size: 13px;
-  }
-  body[data-mode="renter"] .site-footer .fb {
-    font-family: 'Bai Jamjuree', sans-serif;
-    font-weight: 600;
-    color: var(--ink);
-    margin-bottom: 4px;
-  }
 
-  /* ============ MOBILE FILTER TRIGGER ============ */
-  body[data-mode="renter"] .mobile-filter-bar {
-    display: none;
-    background: var(--surface);
-    border-bottom: 1px solid var(--line);
-    padding: 12px 16px;
-    gap: 8px;
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    align-items: center;
-  }
-  body[data-mode="renter"] .filter-trigger {
-    background: var(--surface-2);
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    padding: 9px 16px;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--ink);
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-  body[data-mode="renter"] .filter-trigger .badge-count {
-    background: var(--primary);
-    color: #fff;
-    border-radius: 999px;
-    padding: 1px 7px;
-    font-size: 11px;
-    font-weight: 600;
-    min-width: 18px;
-    text-align: center;
-  }
+/* ================================ RENTER ADJUSTMENTS ================================ */
 
-  /* ============ RESPONSIVE ============ */
-  @media (max-width: 980px) {
-    body[data-mode="renter"] .layout { grid-template-columns: 1fr; padding: 16px 16px 40px; }
-    body[data-mode="renter"] .sidebar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      bottom: 0;
-      z-index: 50;
-      width: 320px;
-      max-width: 88vw;
-      border-radius: 0;
-      border: none;
-      border-right: 1px solid var(--line);
-      transform: translateX(-100%);
-      transition: transform 0.25s ease;
-      overflow-y: auto;
-      max-height: 100vh;
-    }
-    body[data-mode="renter"] .sidebar.open { transform: translateX(0); }
-    body[data-mode="renter"] .sidebar-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(31, 36, 33, 0.4);
-      z-index: 49;
-      display: none;
-    }
-    body[data-mode="renter"] .sidebar-overlay.show { display: block; }
-    body[data-mode="renter"] .mobile-filter-bar { display: flex; }
-    body[data-mode="renter"] .header-top { padding: 18px 16px 12px; }
-    body[data-mode="renter"] .brand-name { font-size: 24px; }
-    body[data-mode="renter"] .brand-tag { font-size: 12.5px; }
-    body[data-mode="renter"] .lens-nav { padding: 0 16px 14px; }
-    body[data-mode="renter"] .lens-nav-inner {
-      width: 100%;
-      overflow-x: auto;
-      justify-content: flex-start;
-    }
-    body[data-mode="renter"] .lens-btn { flex-shrink: 0; padding: 7px 14px; font-size: 13px; }
-    body[data-mode="renter"] .listings { grid-template-columns: 1fr; gap: 14px; }
-    body[data-mode="renter"] .modal-backdrop { padding: 0; align-items: stretch; }
-    body[data-mode="renter"] .modal { border-radius: 0; min-height: 100vh; }
-    body[data-mode="renter"] .modal-photos { grid-template-columns: 1fr 1fr; height: 220px; }
-    body[data-mode="renter"] .modal-photos .modal-photo:nth-child(1) { grid-row: span 1; grid-column: span 2; }
-    body[data-mode="renter"] .modal-photos .modal-photo:nth-child(4), body[data-mode="renter"] .modal-photos .modal-photo:nth-child(5) { display: none; }
-    body[data-mode="renter"] .modal-content { padding: 18px 16px 26px; }
-    body[data-mode="renter"] .icon-list { grid-template-columns: 1fr; }
-    body[data-mode="renter"] .contact-row { grid-template-columns: 1fr; }
-    body[data-mode="renter"] .results-actions .map-toggle { display: none; }
-  }
-  @media (min-width: 1100px) {
-    body[data-mode="renter"] .listings { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  }
 
+/* ============ RENTER VIEW — adjustments under unified topbar ============ */
+body[data-mode="renter"] .mobile-filter-bar{
+  position:sticky;top:var(--topbar-h);z-index:50;
+}
+body[data-mode="renter"] #r-sidebar{top:var(--topbar-h)}
+
+/* Renter result count area should feel like topbar */
+body[data-mode="renter"] .results-actions{
+  background:var(--surface);
+}
 
 </style>
 </head>
-<body data-mode="investor">
+<body data-mode="renter" data-theme="light">
 
-<!-- ============ TOP BAR ============ -->
 <header class="topbar">
-  <button class="icon-btn menu-trigger" id="menu-trigger" aria-label="เมนู">
+  <button class="icon-btn menu-trigger menu-renter" id="menu-renter" aria-label="เมนู" type="button">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
   </button>
-  <a href="#home" class="brand">
-    <span class="brand-mark">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#062825" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="brand-investor"><path d="M3 12 Q 7 4 12 12 T 21 12"/></svg>
-      <span class="brand-renter" style="font-family:'Bai Jamjuree',sans-serif;font-weight:700;font-size:18px;letter-spacing:-0.02em;color:#FFFFFF">CS</span>
-    </span>
-    <span class="brand-investor">
+  <button class="icon-btn menu-trigger menu-investor" id="menu-investor" aria-label="เมนู" type="button">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+  <a href="#" class="brand">
+    <span class="brand-mark">P</span>
+    <span>
       <div class="brand-name">PropDecoded</div>
       <div class="brand-tag">Decode · Decide · Drive Value</div>
-    </span>
-    <span class="brand-renter">
-      <div class="brand-name">CondoSwift<span class="by">by PropDecoded</span></div>
-      <div class="brand-tag">ค้นหาห้องเช่าแบบเข้าใจง่าย</div>
     </span>
   </a>
   <div class="search-bar">
@@ -1834,10 +2521,14 @@ body[data-mode="renter"] #r-sidebar{top:64px}
     <input type="search" placeholder="ค้นหาย่าน, โครงการ, สถานี (เช่น Sukhumvit, Thonglor, BTS อโศก)">
   </div>
   <div class="mode-toggle" role="tablist">
-    <button data-mode="renter">Renter Mode</button>
-    <button data-mode="investor" class="active">Investor Mode</button>
+    <button data-mode="renter" class="active">ผู้เช่า</button>
+    <button data-mode="investor">นักลงทุน</button>
   </div>
   <div class="topbar-right">
+    <button class="icon-btn theme-toggle" id="theme-toggle" aria-label="สลับธีมมืด/สว่าง" type="button">
+      <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
     <button class="icon-btn" aria-label="แจ้งเตือน">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
       <span class="dot"></span>
@@ -1846,9 +2537,165 @@ body[data-mode="renter"] #r-sidebar{top:64px}
   </div>
 </header>
 
-<div class="sidebar-overlay" id="sidebar-overlay"></div>
+<div id="renter-view">
 
-<div id="investor-view"><div class="shell">
+
+<!-- ============ HEADER ============ -->
+
+
+<!-- ============ MOBILE FILTER BAR ============ -->
+<div class="mobile-filter-bar">
+  <button class="filter-trigger" id="openFilters">
+    <span>🔍</span> ตัวกรอง <span class="badge-count" id="activeCount">0</span>
+  </button>
+  <select class="sort-select" id="sortSelectMobile" style="margin-left:auto;">
+    <option value="updated">อัปเดตล่าสุด</option>
+    <option value="price-asc">ราคาต่ำสุด</option>
+    <option value="walk">ใกล้สถานีที่สุด</option>
+  </select>
+</div>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- ============ MAIN LAYOUT ============ -->
+<div class="layout">
+
+  <!-- SIDEBAR FILTER -->
+  <aside class="sidebar" id="r-sidebar">
+    <div class="sidebar-title">ตัวกรอง</div>
+
+    <div class="filter-block">
+      <label class="legend">ช่วงราคา (บาท / เดือน)</label>
+      <div class="price-inputs">
+        <input type="number" id="priceMin" placeholder="ต่ำสุด" min="0" step="500" />
+        <span class="dash">–</span>
+        <input type="number" id="priceMax" placeholder="สูงสุด" min="0" step="500" />
+      </div>
+      <div class="price-hint">ตัวอย่าง: 10,000 – 25,000</div>
+    </div>
+
+    <div class="filter-divider"></div>
+
+    <div class="filter-block">
+      <label class="legend">ประเภทห้อง</label>
+      <div class="radio-group">
+        <label class="radio-row"><input type="radio" name="type" value="all" checked /><span>ไม่ระบุ</span></label>
+        <label class="radio-row"><input type="radio" name="type" value="Studio" /><span>Studio</span></label>
+        <label class="radio-row"><input type="radio" name="type" value="1 Bedroom" /><span>1 Bedroom</span></label>
+        <label class="radio-row"><input type="radio" name="type" value="2 Bedroom" /><span>2 Bedroom</span></label>
+      </div>
+    </div>
+
+    <div class="filter-divider"></div>
+
+    <div class="filter-block">
+      <label class="legend">ขนาดห้อง</label>
+      <div class="radio-group">
+        <label class="radio-row"><input type="radio" name="size" value="all" checked /><span>ไม่ระบุ</span></label>
+        <label class="radio-row"><input type="radio" name="size" value="0-25" /><span>ต่ำกว่า 25 ตร.ม.</span></label>
+        <label class="radio-row"><input type="radio" name="size" value="25-35" /><span>25 – 35 ตร.ม.</span></label>
+        <label class="radio-row"><input type="radio" name="size" value="35-50" /><span>35 – 50 ตร.ม.</span></label>
+        <label class="radio-row"><input type="radio" name="size" value="50-999" /><span>50 ตร.ม. ขึ้นไป</span></label>
+      </div>
+    </div>
+
+    <div class="filter-divider"></div>
+
+    <div class="filter-block">
+      <label class="legend">🐾 เลี้ยงสัตว์</label>
+      <div class="radio-group">
+        <label class="radio-row"><input type="radio" name="pet" value="all" checked /><span>ไม่ระบุ</span></label>
+        <label class="radio-row"><input type="radio" name="pet" value="yes" /><span>เลี้ยงได้</span></label>
+        <label class="radio-row"><input type="radio" name="pet" value="no" /><span>เลี้ยงไม่ได้</span></label>
+      </div>
+    </div>
+
+    <div class="filter-divider"></div>
+
+    <div class="filter-block">
+      <label class="legend">🍳 ทำอาหาร</label>
+      <div class="radio-group">
+        <label class="radio-row"><input type="radio" name="cook" value="all" checked /><span>ไม่ระบุ</span></label>
+        <label class="radio-row"><input type="radio" name="cook" value="yes" /><span>ทำได้</span></label>
+        <label class="radio-row"><input type="radio" name="cook" value="no" /><span>ทำไม่ได้</span></label>
+      </div>
+    </div>
+
+    <div class="filter-divider"></div>
+
+    <div class="filter-block">
+      <label class="legend">🚗 ที่จอดรถ</label>
+      <div class="radio-group">
+        <label class="radio-row"><input type="radio" name="parking" value="all" checked /><span>ไม่ระบุ</span></label>
+        <label class="radio-row"><input type="radio" name="parking" value="yes" /><span>มีที่จอดรถ</span></label>
+        <label class="radio-row"><input type="radio" name="parking" value="no" /><span>ไม่มีที่จอดรถ</span></label>
+      </div>
+    </div>
+
+    <div class="filter-divider"></div>
+
+    <div class="filter-block">
+      <label class="check-row">
+        <input type="checkbox" id="nearBts" />
+        <span>🚆 ใกล้ BTS/MRT (เดิน ≤ 10 นาที)</span>
+      </label>
+      <label class="check-row">
+        <input type="checkbox" id="furnished" />
+        <span>🛋 เฟอร์นิเจอร์ครบครัน</span>
+      </label>
+    </div>
+
+    <div class="sidebar-actions">
+      <button class="btn-search" id="btnSearch">ค้นหา</button>
+      <button class="btn-reset" id="btnReset">รีเซ็ต</button>
+    </div>
+  </aside>
+
+  <!-- MAIN COLUMN -->
+  <main class="main-col">
+
+    <div class="search-bar">
+      <span class="search-icon">🔍</span>
+      <input id="searchInput" type="text" placeholder="ค้นหาคอนโด / ย่าน / สถานี เช่น Ekkamai, อ่อนนุช, Ari" />
+    </div>
+
+    <div class="results-header">
+      <div class="result-count">
+        พบ <span class="count-num" id="resultCount">0</span> ห้องเช่า
+      </div>
+      <div class="results-actions">
+        <select class="sort-select" id="sortSelect">
+          <option value="updated">อัปเดตล่าสุด</option>
+          <option value="price-asc">ราคาต่ำสุด</option>
+          <option value="walk">ใกล้สถานีที่สุด</option>
+        </select>
+        <button class="map-toggle" onclick="alert('แผนที่จะเปิดในเวอร์ชันถัดไป')">📍 แสดงแผนที่</button>
+      </div>
+    </div>
+
+    <section class="listings" id="listings"></section>
+  </main>
+
+</div>
+
+<!-- ============ MODAL ============ -->
+<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="fb">CondoSwift by PropDecoded</div>
+  <div>ค้นหาห้องเช่าแบบเข้าใจง่าย • ข้อมูลจากผู้ลงประกาศ ควรตรวจสอบก่อนตัดสินใจ</div>
+</footer>
+
+
+
+</div><!-- /#renter-view -->
+
+<div id="investor-view">
+  <div class="shell">
+
   <!-- ============ SIDEBAR ============ -->
   <aside class="sidebar" id="sidebar">
     <div class="nav-group">
@@ -2117,14 +2964,14 @@ body[data-mode="renter"] #r-sidebar{top:64px}
               <svg width="140" height="80" viewBox="0 0 140 80">
                 <defs>
                   <linearGradient id="sig-grad" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stop-color="#FB7185"/>
-                    <stop offset="50%" stop-color="#FBBF24"/>
-                    <stop offset="100%" stop-color="#34D399"/>
+                    <stop offset="0%" stop-color="#A85541"/>
+                    <stop offset="50%" stop-color="#C4943A"/>
+                    <stop offset="100%" stop-color="#2F7A4F"/>
                   </linearGradient>
                 </defs>
                 <path d="M 10 70 A 60 60 0 0 1 130 70" stroke="#1F2A3F" stroke-width="8" fill="none" stroke-linecap="round"/>
                 <path d="M 10 70 A 60 60 0 0 1 130 70" stroke="url(#sig-grad)" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="170" stroke-dashoffset="20"/>
-                <circle cx="100" cy="22" r="6" fill="#5EEAD4" stroke="#0B1220" stroke-width="2"/>
+                <circle cx="100" cy="22" r="6" fill="#2F5D50" stroke="#FFFFFF" stroke-width="2"/>
               </svg>
             </div>
             <div style="text-align:center;margin-top:-8px">
@@ -2140,16 +2987,16 @@ body[data-mode="renter"] #r-sidebar{top:64px}
             </div>
             <div class="snap-value">A<span class="unit">−</span></div>
             <div class="quality-stack">
-              <div style="background:#34D399;width:42%"></div>
-              <div style="background:#5EEAD4;width:31%"></div>
-              <div style="background:#60A5FA;width:18%"></div>
-              <div style="background:#FBBF24;width:9%"></div>
+              <div style="background:#2F7A4F;width:42%"></div>
+              <div style="background:#2F5D50;width:31%"></div>
+              <div style="background:#4A7B8B;width:18%"></div>
+              <div style="background:#C4943A;width:9%"></div>
             </div>
             <div class="q-rows">
-              <div class="q-row"><span><span class="swatch" style="background:#34D399"></span>MLS direct</span><span style="font-family:var(--font-mono);color:var(--text-primary)">42%</span></div>
-              <div class="q-row"><span><span class="swatch" style="background:#5EEAD4"></span>Listings</span><span style="font-family:var(--font-mono);color:var(--text-primary)">31%</span></div>
-              <div class="q-row"><span><span class="swatch" style="background:#60A5FA"></span>Reviews</span><span style="font-family:var(--font-mono);color:var(--text-primary)">18%</span></div>
-              <div class="q-row"><span><span class="swatch" style="background:#FBBF24"></span>Inferred</span><span style="font-family:var(--font-mono);color:var(--text-primary)">9%</span></div>
+              <div class="q-row"><span><span class="swatch" style="background:#2F7A4F"></span>MLS direct</span><span style="font-family:var(--font-mono);color:var(--text-primary)">42%</span></div>
+              <div class="q-row"><span><span class="swatch" style="background:#2F5D50"></span>Listings</span><span style="font-family:var(--font-mono);color:var(--text-primary)">31%</span></div>
+              <div class="q-row"><span><span class="swatch" style="background:#4A7B8B"></span>Reviews</span><span style="font-family:var(--font-mono);color:var(--text-primary)">18%</span></div>
+              <div class="q-row"><span><span class="swatch" style="background:#C4943A"></span>Inferred</span><span style="font-family:var(--font-mono);color:var(--text-primary)">9%</span></div>
             </div>
           </div>
         </div>
@@ -2562,7 +3409,7 @@ body[data-mode="renter"] #r-sidebar{top:64px}
             <svg class="chart-svg" id="chart-hpi" viewBox="0 0 600 240" preserveAspectRatio="none"></svg>
             <div class="chart-legend">
               <span><span class="swatch" style="background:var(--teal)"></span>HPI (Bangkok)</span>
-              <span><span class="swatch" style="background:#60A5FA;opacity:0.6"></span>National Avg</span>
+              <span><span class="swatch" style="background:#4A7B8B;opacity:0.6"></span>National Avg</span>
               <span><span class="swatch" style="background:rgba(94,234,212,0.2);border:1px dashed var(--teal)"></span>Confidence Band</span>
             </div>
           </div>
@@ -2581,9 +3428,9 @@ body[data-mode="renter"] #r-sidebar{top:64px}
             <svg class="chart-svg" id="chart-scatter" viewBox="0 0 600 280"></svg>
             <div class="chart-legend">
               <span><span class="swatch" style="background:var(--teal)"></span>1BR Standard</span>
-              <span><span class="swatch" style="background:#60A5FA"></span>2BR Premium</span>
-              <span><span class="swatch" style="background:#A78BFA"></span>Studio Compact</span>
-              <span><span class="swatch" style="background:#FBBF24"></span>Penthouse</span>
+              <span><span class="swatch" style="background:#4A7B8B"></span>2BR Premium</span>
+              <span><span class="swatch" style="background:#7C5BA8"></span>Studio Compact</span>
+              <span><span class="swatch" style="background:#C4943A"></span>Penthouse</span>
             </div>
           </div>
         </div>
@@ -2615,7 +3462,7 @@ body[data-mode="renter"] #r-sidebar{top:64px}
             <svg class="chart-svg" id="chart-takeup" viewBox="0 0 600 240"></svg>
             <div class="chart-legend">
               <span><span class="swatch" style="background:var(--teal)"></span>Take-up Rate (%)</span>
-              <span><span class="swatch" style="background:#FBBF24;opacity:0.6"></span>New Supply (units)</span>
+              <span><span class="swatch" style="background:#C4943A;opacity:0.6"></span>New Supply (units)</span>
             </div>
           </div>
         </div>
@@ -2779,807 +3626,108 @@ body[data-mode="renter"] #r-sidebar{top:64px}
       </div>
     </div>
   </main>
-</div>
-
+  </div><!-- /.shell -->
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
 </div><!-- /#investor-view -->
-
-<!-- ============ RENTER VIEW ============ -->
-<div id="renter-view">
-
-<!-- ============ HEADER ============ -->
-<header class="site-header">
-  <div class="header-top">
-    <div class="brand-mark-row">
-      <div class="brand-mark">CS</div>
-      <div>
-        <h1 class="brand-name">CondoSwift <span class="by">by PropDecoded</span></h1>
-        <div class="brand-tag">ค้นหาห้องเช่าแบบเข้าใจง่าย • Find Your Condo Rental</div>
-      </div>
-    </div>
-  </div>
-  <nav class="lens-nav" aria-label="Lens switch">
-    <div class="lens-nav-inner">
-      <button class="lens-btn active">ผู้เช่า</button>
-      <button class="lens-btn">นักลงทุน</button>
-      <button class="lens-btn">วิเคราะห์พื้นที่</button>
-      <button class="lens-btn">ติดต่อเรา</button>
-    </div>
-  </nav>
-</header>
-
-<!-- ============ MOBILE FILTER BAR ============ -->
-<div class="mobile-filter-bar">
-  <button class="filter-trigger" id="openFilters">
-    <span>🔍</span> ตัวกรอง <span class="badge-count" id="activeCount">0</span>
-  </button>
-  <select class="sort-select" id="sortSelectMobile" style="margin-left:auto;">
-    <option value="updated">อัปเดตล่าสุด</option>
-    <option value="price-asc">ราคาต่ำสุด</option>
-    <option value="walk">ใกล้สถานีที่สุด</option>
-  </select>
-</div>
-
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
-
-<!-- ============ MAIN LAYOUT ============ -->
-<div class="layout">
-
-  <!-- SIDEBAR FILTER -->
-  <aside class="sidebar" id="r-sidebar">
-    <div class="sidebar-title">ตัวกรอง</div>
-
-    <div class="filter-block">
-      <label class="legend">ช่วงราคา (บาท / เดือน)</label>
-      <div class="price-inputs">
-        <input type="number" id="priceMin" placeholder="ต่ำสุด" min="0" step="500" />
-        <span class="dash">–</span>
-        <input type="number" id="priceMax" placeholder="สูงสุด" min="0" step="500" />
-      </div>
-      <div class="price-hint">ตัวอย่าง: 10,000 – 25,000</div>
-    </div>
-
-    <div class="filter-divider"></div>
-
-    <div class="filter-block">
-      <label class="legend">ประเภทห้อง</label>
-      <div class="radio-group">
-        <label class="radio-row"><input type="radio" name="type" value="all" checked /><span>ไม่ระบุ</span></label>
-        <label class="radio-row"><input type="radio" name="type" value="Studio" /><span>Studio</span></label>
-        <label class="radio-row"><input type="radio" name="type" value="1 Bedroom" /><span>1 Bedroom</span></label>
-        <label class="radio-row"><input type="radio" name="type" value="2 Bedroom" /><span>2 Bedroom</span></label>
-      </div>
-    </div>
-
-    <div class="filter-divider"></div>
-
-    <div class="filter-block">
-      <label class="legend">ขนาดห้อง</label>
-      <div class="radio-group">
-        <label class="radio-row"><input type="radio" name="size" value="all" checked /><span>ไม่ระบุ</span></label>
-        <label class="radio-row"><input type="radio" name="size" value="0-25" /><span>ต่ำกว่า 25 ตร.ม.</span></label>
-        <label class="radio-row"><input type="radio" name="size" value="25-35" /><span>25 – 35 ตร.ม.</span></label>
-        <label class="radio-row"><input type="radio" name="size" value="35-50" /><span>35 – 50 ตร.ม.</span></label>
-        <label class="radio-row"><input type="radio" name="size" value="50-999" /><span>50 ตร.ม. ขึ้นไป</span></label>
-      </div>
-    </div>
-
-    <div class="filter-divider"></div>
-
-    <div class="filter-block">
-      <label class="legend">🐾 เลี้ยงสัตว์</label>
-      <div class="radio-group">
-        <label class="radio-row"><input type="radio" name="pet" value="all" checked /><span>ไม่ระบุ</span></label>
-        <label class="radio-row"><input type="radio" name="pet" value="yes" /><span>เลี้ยงได้</span></label>
-        <label class="radio-row"><input type="radio" name="pet" value="no" /><span>เลี้ยงไม่ได้</span></label>
-      </div>
-    </div>
-
-    <div class="filter-divider"></div>
-
-    <div class="filter-block">
-      <label class="legend">🍳 ทำอาหาร</label>
-      <div class="radio-group">
-        <label class="radio-row"><input type="radio" name="cook" value="all" checked /><span>ไม่ระบุ</span></label>
-        <label class="radio-row"><input type="radio" name="cook" value="yes" /><span>ทำได้</span></label>
-        <label class="radio-row"><input type="radio" name="cook" value="no" /><span>ทำไม่ได้</span></label>
-      </div>
-    </div>
-
-    <div class="filter-divider"></div>
-
-    <div class="filter-block">
-      <label class="legend">🚗 ที่จอดรถ</label>
-      <div class="radio-group">
-        <label class="radio-row"><input type="radio" name="parking" value="all" checked /><span>ไม่ระบุ</span></label>
-        <label class="radio-row"><input type="radio" name="parking" value="yes" /><span>มีที่จอดรถ</span></label>
-        <label class="radio-row"><input type="radio" name="parking" value="no" /><span>ไม่มีที่จอดรถ</span></label>
-      </div>
-    </div>
-
-    <div class="filter-divider"></div>
-
-    <div class="filter-block">
-      <label class="check-row">
-        <input type="checkbox" id="nearBts" />
-        <span>🚆 ใกล้ BTS/MRT (เดิน ≤ 10 นาที)</span>
-      </label>
-      <label class="check-row">
-        <input type="checkbox" id="furnished" />
-        <span>🛋 เฟอร์นิเจอร์ครบครัน</span>
-      </label>
-    </div>
-
-    <div class="sidebar-actions">
-      <button class="btn-search" id="btnSearch">ค้นหา</button>
-      <button class="btn-reset" id="btnReset">รีเซ็ต</button>
-    </div>
-  </aside>
-
-  <!-- MAIN COLUMN -->
-  <main class="main-col">
-
-    <div class="search-bar">
-      <span class="search-icon">🔍</span>
-      <input id="searchInput" type="text" placeholder="ค้นหาคอนโด / ย่าน / สถานี เช่น Ekkamai, อ่อนนุช, Ari" />
-    </div>
-
-    <div class="results-header">
-      <div class="result-count">
-        พบ <span class="count-num" id="resultCount">0</span> ห้องเช่า
-      </div>
-      <div class="results-actions">
-        <select class="sort-select" id="sortSelect">
-          <option value="updated">อัปเดตล่าสุด</option>
-          <option value="price-asc">ราคาต่ำสุด</option>
-          <option value="walk">ใกล้สถานีที่สุด</option>
-        </select>
-        <button class="map-toggle" onclick="alert('แผนที่จะเปิดในเวอร์ชันถัดไป')">📍 แสดงแผนที่</button>
-      </div>
-    </div>
-
-    <section class="listings" id="listings"></section>
-  </main>
-
-</div>
-
-<!-- ============ MODAL ============ -->
-<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true">
-  <div class="modal" id="modalContent"></div>
-</div>
-
-<!-- ============ FOOTER ============ -->
-<footer class="site-footer">
-  <div class="fb">CondoSwift by PropDecoded</div>
-  <div>ค้นหาห้องเช่าแบบเข้าใจง่าย • ข้อมูลจากผู้ลงประกาศ ควรตรวจสอบก่อนตัดสินใจ</div>
-</footer>
-
-
-</div><!-- /#renter-view -->
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.heat/0.2.0/leaflet-heat.js"></script>
 <script>
-/* ============ MOBILE MENU ============ */
-const sidebar=document.getElementById('sidebar');
-const overlay=document.getElementById('sidebar-overlay');
-document.getElementById('menu-trigger')?.addEventListener('click',()=>{
-  sidebar.classList.toggle('open');overlay.classList.toggle('show');
-});
-overlay.addEventListener('click',()=>{sidebar.classList.remove('open');overlay.classList.remove('show')});
 
-/* ============ SIDEBAR NAV (scroll spy + click) ============ */
-const navItems=document.querySelectorAll('.nav-item[data-target]');
-navItems.forEach(item=>{
-  item.addEventListener('click',e=>{
-    e.preventDefault();
-    const id=item.dataset.target;
-    document.getElementById(id)?.scrollIntoView({behavior:'smooth'});
-    sidebar.classList.remove('open');overlay.classList.remove('show');
-  });
-});
-const sectionMap={
-  home:'home',explore:'explore',projects:'projects',tools:'tools',
-  lens:'lens',analytics:'analytics',legal:'legal',methodology:'methodology',contact:'contact'
-};
-const sections=Object.values(sectionMap).map(id=>document.getElementById(id)).filter(Boolean);
-const observer=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-    if(entry.isIntersecting){
-      const id=entry.target.id;
-      navItems.forEach(n=>n.classList.toggle('active',n.dataset.target===id));
-    }
-  });
-},{rootMargin:'-30% 0px -60% 0px'});
-sections.forEach(s=>observer.observe(s));
-
-/* ============ MODE TOGGLE (SPA — switches data-mode in place) ============ */
+/* ============ UNIFIED MODE TOGGLE ============ */
+let __investorInitialized = false;
 function setMode(mode){
   document.body.setAttribute('data-mode',mode);
   document.querySelectorAll('.mode-toggle button').forEach(b=>{
-    b.classList.toggle('active',b.dataset.mode===mode);
+    b.classList.toggle('active', b.dataset.mode === mode);
   });
-  // Scroll to top when switching
   window.scrollTo({top:0,behavior:'smooth'});
-  // Resize map if switching to investor (it might have been hidden)
-  if(mode==='investor'&&typeof map!=='undefined'&&map){
-    setTimeout(()=>map.invalidateSize(),50);
+  if(mode === 'investor'){
+    if(!__investorInitialized){
+      __investorInitialized = true;
+      if(typeof window.__initInvestor === 'function'){
+        try { window.__initInvestor(); } catch(e){ console.error('Investor init error:', e); }
+      }
+    } else if(typeof window.__investorMap !== 'undefined' && window.__investorMap && window.__investorMap.invalidateSize){
+      setTimeout(()=>window.__investorMap.invalidateSize(), 100);
+    }
   }
 }
 document.querySelectorAll('.mode-toggle button').forEach(btn=>{
-  btn.addEventListener('click',()=>setMode(btn.dataset.mode));
+  btn.addEventListener('click', ()=>setMode(btn.dataset.mode));
 });
 
-/* ============ AREA DATA ============ */
-const areas={
-  thonglor:{name:'Thonglor / Sukhumvit 55',lat:13.7237,lng:100.5836,grade:'Grade A',
-    min:140,mid:180,max:240,baseline:50,marker:62,
-    yield:'4.8%',yieldD:'+0.3%',dom:62,domD:'vs 78 city avg',sent:'82%',sentD:'2,341 reviews',flood:'Low',
-    heat:[[13.7237,100.5836,1],[13.7250,100.5820,0.9],[13.7220,100.5850,0.85]]},
-  sukhumvit:{name:'Sukhumvit / Asok',lat:13.7370,lng:100.5602,grade:'Grade A',
-    min:130,mid:170,max:230,baseline:50,marker:58,
-    yield:'5.1%',yieldD:'+0.2%',dom:55,domD:'vs 78 city avg',sent:'79%',sentD:'3,108 reviews',flood:'Low'},
-  ari:{name:'Ari / Saphan Khwai',lat:13.7798,lng:100.5440,grade:'Grade B+',
-    min:95,mid:125,max:170,baseline:50,marker:55,
-    yield:'5.3%',yieldD:'+0.4%',dom:71,domD:'vs 78 city avg',sent:'85%',sentD:'987 reviews',flood:'Low'},
-  ratchada:{name:'Ratchada / Huai Khwang',lat:13.7681,lng:100.5740,grade:'Grade B',
-    min:80,mid:105,max:140,baseline:50,marker:48,
-    yield:'5.7%',yieldD:'+0.5%',dom:84,domD:'vs 78 city avg',sent:'76%',sentD:'1,452 reviews',flood:'Medium'},
-  onnut:{name:'On Nut / Phra Khanong',lat:13.7058,lng:100.6017,grade:'Grade B',
-    min:75,mid:95,max:130,baseline:50,marker:42,
-    yield:'5.9%',yieldD:'+0.6%',dom:88,domD:'vs 78 city avg',sent:'74%',sentD:'1,108 reviews',flood:'Medium'}
-};
+/* ============ THEME TOGGLE (light / dark green) ============ */
+const TILE_LIGHT = 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png';
+const TILE_DARK = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
+window.__currentTileLayer = null;
+window.__investorBaseTileURL = TILE_LIGHT;
 
-/* ============ MAP INIT (with graceful fallback) ============ */
-function initMap(){
-  if(typeof L==='undefined'){
-    // Fallback: render static placeholder so the rest of the page works
-    const el=document.getElementById('map');
-    el.innerHTML=`
-      <div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:radial-gradient(600px 300px at 50% 50%,rgba(94,234,212,0.06),transparent);text-align:center;padding:40px">
-        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#5EEAD4" stroke-width="1.5" opacity="0.7"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        <div style="font-family:var(--font-display);font-weight:600;font-size:16px;color:var(--text-primary)">Interactive Map</div>
-        <div style="font-size:12.5px;color:var(--text-muted);max-width:380px;line-height:1.55">
-          แผนที่จะโหลดเมื่อเปิดในเบราว์เซอร์ที่เข้าถึง CDN ได้<br>
-          <span style="color:var(--text-dim);font-size:11.5px">หากใช้ Leaflet ไม่ได้ในสภาพแวดล้อมนี้ — ดาวน์โหลดไฟล์แล้วเปิดในเบราว์เซอร์ตรง ๆ จะใช้ได้ปกติ</span>
-        </div>
-      </div>`;
-    el.style.display='flex';
-    el.style.alignItems='stretch';
-    // Disable layer toggle buttons
-    document.querySelectorAll('.map-control-btn').forEach(b=>{b.disabled=true;b.style.opacity='0.4';b.style.cursor='not-allowed'});
-    return null;
+function applyMapTheme(theme){
+  if(typeof L === 'undefined') return;
+  const map = window.__investorMap;
+  if(!map) return;
+  const url = theme === 'dark' ? TILE_DARK : TILE_LIGHT;
+  window.__investorBaseTileURL = url;
+  if(window.__currentTileLayer){
+    map.removeLayer(window.__currentTileLayer);
   }
-
-  const m=L.map('map',{zoomControl:true,attributionControl:true}).setView([13.7470,100.5800],12.2);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{
-    attribution:'© OpenStreetMap contributors, © CARTO',
-    subdomains:'abcd',maxZoom:19
-  }).addTo(m);
-  return m;
-}
-
-const map=initMap();
-
-/* Heat layer (price intensity around Sukhumvit corridor) */
-const heatPoints=[
-  [13.7237,100.5836,1.0],[13.7290,100.5780,0.95],[13.7370,100.5602,0.92],[13.7390,100.5640,0.88],
-  [13.7430,100.5450,0.7],[13.7460,100.5320,0.65],[13.7798,100.5440,0.78],[13.7900,100.5400,0.6],
-  [13.7681,100.5740,0.6],[13.7700,100.5790,0.55],[13.7058,100.6017,0.55],[13.6960,100.6090,0.5],
-  [13.7220,100.5290,0.55],[13.7280,100.5180,0.52],[13.7510,100.5970,0.6],[13.7556,100.5418,0.5],
-  [13.7220,100.5350,0.6],[13.7050,100.5560,0.45],[13.7500,100.4920,0.4],[13.7850,100.5640,0.55]
-];
-let heat=null;
-if(map && typeof L.heatLayer==='function'){
-  heat=L.heatLayer(heatPoints,{
-    radius:35,blur:30,maxZoom:14,
-    gradient:{0.0:'#1E40AF',0.3:'#06B6D4',0.5:'#10B981',0.75:'#FBBF24',1.0:'#EF4444'}
+  window.__currentTileLayer = L.tileLayer(url, {
+    attribution: '© OpenStreetMap contributors, © CARTO',
+    subdomains: 'abcd', maxZoom: 19
   }).addTo(map);
 }
 
-/* Stations */
-const stations=[
-  {name:'BTS Asok',code:'E4',lat:13.7370,lng:100.5602},
-  {name:'BTS Thonglor',code:'E6',lat:13.7237,lng:100.5836},
-  {name:'BTS Phrom Phong',code:'E5',lat:13.7305,lng:100.5697},
-  {name:'BTS Ari',code:'N5',lat:13.7798,lng:100.5440},
-  {name:'BTS On Nut',code:'E9',lat:13.7058,lng:100.6017},
-  {name:'MRT Sukhumvit',code:'BL',lat:13.7376,lng:100.5614},
-  {name:'MRT Huai Khwang',code:'BL',lat:13.7681,lng:100.5740},
-  {name:'BTS Phaya Thai',code:'N2',lat:13.7570,lng:100.5341}
-];
-if(map){
-  stations.forEach(s=>{
-    const icon=L.divIcon({
-      html:`<div class="station-marker">${s.code}</div>`,
-      className:'',iconSize:[22,22],iconAnchor:[11,11]
-    });
-    L.marker([s.lat,s.lng],{icon}).addTo(map).bindPopup(
-      `<div class="popup-title">${s.name}</div>
-       <div class="popup-row"><span>Walk distance</span><b>0–600m</b></div>
-       <div class="popup-row"><span>Avg ฿/sqm radius</span><b>฿165–195K</b></div>`
-    );
-  });
+function setTheme(theme){
+  document.body.setAttribute('data-theme', theme);
+  applyMapTheme(theme);
 }
 
-/* Area markers */
-if(map){
-  Object.entries(areas).forEach(([key,a])=>{
-    const icon=L.divIcon({
-      html:`<div class="area-marker">${a.name.split(' /')[0]} · ฿${a.mid}K</div>`,
-      className:'',iconSize:[null,null],iconAnchor:[40,12]
-    });
-    L.marker([a.lat,a.lng],{icon}).addTo(map).bindPopup(
-      `<div class="popup-title">${a.name}</div>
-       <div class="popup-row"><span>Range ฿/sqm</span><b>฿${a.min}K – ฿${a.max}K</b></div>
-       <div class="popup-row"><span>Yield</span><b>${a.yield}</b></div>
-       <div class="popup-row"><span>DOM</span><b>${a.dom} วัน</b></div>
-       <div class="popup-row"><span>Sentiment</span><b>${a.sent}</b></div>`
-    ).on('click',()=>selectArea(key));
-  });
-}
-
-/* Map layer toggle */
-document.querySelectorAll('.map-control-btn').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    if(!map||!heat||typeof L==='undefined'||typeof L.heatLayer!=='function')return;
-    document.querySelectorAll('.map-control-btn').forEach(b=>b.classList.remove('active'));
-    btn.classList.add('active');
-    const layer=btn.dataset.layer;
-    map.removeLayer(heat);
-    let gradient,points;
-    if(layer==='yield'){
-      gradient={0.0:'#7C3AED',0.5:'#06B6D4',1.0:'#34D399'};
-      points=heatPoints.map(p=>[p[0],p[1],1.1-p[2]]); // inverse — lower price often higher yield
-    }else if(layer==='risk'){
-      gradient={0.0:'#10B981',0.5:'#FBBF24',1.0:'#EF4444'};
-      points=[
-        [13.7681,100.5740,0.6],[13.7700,100.5790,0.55],[13.7058,100.6017,0.7],
-        [13.6960,100.6090,0.65],[13.7510,100.5970,0.5],[13.6850,100.5500,0.8],
-        [13.6750,100.5350,0.75],[13.6900,100.5750,0.6]
-      ];
-    }else{
-      gradient={0.0:'#1E40AF',0.3:'#06B6D4',0.5:'#10B981',0.75:'#FBBF24',1.0:'#EF4444'};
-      points=heatPoints;
-    }
-    heat=L.heatLayer(points,{radius:35,blur:30,maxZoom:14,gradient}).addTo(map);
-  });
+document.getElementById('theme-toggle')?.addEventListener('click', ()=>{
+  const current = document.body.getAttribute('data-theme') || 'light';
+  setTheme(current === 'dark' ? 'light' : 'dark');
 });
 
-/* ============ AREA SELECTOR ============ */
-function selectArea(key){
-  const a=areas[key];if(!a)return;
-  document.querySelectorAll('#area-selector button').forEach(b=>b.classList.toggle('active',b.dataset.area===key));
-  document.getElementById('area-name').textContent=a.name;
-  document.getElementById('area-grade').textContent=a.grade;
-  document.getElementById('area-min').textContent=a.min+'K';
-  document.getElementById('area-mid').textContent=a.mid+'K';
-  document.getElementById('area-max').textContent=a.max+'K';
-  document.getElementById('area-baseline').style.left=a.baseline+'%';
-  document.getElementById('area-marker').style.left=a.marker+'%';
-  document.getElementById('area-yield').textContent=a.yield;
-  document.getElementById('area-yield-d').textContent=a.yieldD;
-  document.getElementById('area-dom').textContent=a.dom;
-  document.getElementById('area-dom-d').textContent=a.domD;
-  document.getElementById('area-sent').textContent=a.sent;
-  document.getElementById('area-sent-d').textContent=a.sentD;
-  const fld=document.getElementById('area-flood');
-  fld.textContent=a.flood;
-  fld.style.color=a.flood==='Low'?'var(--good)':a.flood==='Medium'?'var(--warn)':'var(--bad)';
-  if(map)map.flyTo([a.lat,a.lng],13.5,{duration:0.8});
-}
-document.querySelectorAll('#area-selector button').forEach(b=>{
-  b.addEventListener('click',()=>selectArea(b.dataset.area));
-});
-
-/* ============ PROJECTS ============ */
-const projects=[
-  {name:'Noble Reveal Thonglor',area:'Thonglor · BTS 8min',price:'฿28M',priceM:'฿185K/sqm',
-   yield:'4.7%',yieldUp:true,vsBase:'+3.2%',vsBaseUp:true,sent:'82%',
-   img:'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=400&q=80',tag:'Premium'},
-  {name:'Aspire Ari',area:'Ari · BTS 7min',price:'฿8.5M',priceM:'฿128K/sqm',
-   yield:'5.4%',yieldUp:true,vsBase:'−1.8%',vsBaseUp:false,sent:'86%',
-   img:'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=400&q=80',tag:'Value'},
-  {name:'The Line Sukhumvit 71',area:'Ekkamai · BTS 6min',price:'฿14M',priceM:'฿172K/sqm',
-   yield:'4.9%',yieldUp:true,vsBase:'+1.2%',vsBaseUp:true,sent:'78%',
-   img:'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400&q=80',tag:'Stable'},
-  {name:'Whizdom Avenue Ratchada',area:'Ratchada · MRT 12min',price:'฿7.2M',priceM:'฿96K/sqm',
-   yield:'5.8%',yieldUp:true,vsBase:'−4.1%',vsBaseUp:false,sent:'74%',
-   img:'https://images.unsplash.com/photo-1515263487990-61b07816b324?w=400&q=80',tag:'High Yield'},
-  {name:'Ideo Mobi Sukhumvit 81',area:'On Nut · BTS 4min',price:'฿5.9M',priceM:'฿110K/sqm',
-   yield:'5.6%',yieldUp:true,vsBase:'+0.8%',vsBaseUp:true,sent:'72%',
-   img:'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=400&q=80',tag:'Entry'},
-  {name:'Rhythm Ekkamai Estate',area:'Ekkamai · BTS 9min',price:'฿18M',priceM:'฿178K/sqm',
-   yield:'4.6%',yieldUp:false,vsBase:'+5.4%',vsBaseUp:true,sent:'80%',
-   img:'https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=400&q=80',tag:'Mature'}
-];
-const pg=document.getElementById('proj-grid');
-pg.innerHTML=projects.map(p=>`
-  <div class="proj-card">
-    <div class="proj-img">
-      <img src="${p.img}" alt="${p.name}" onerror="this.style.display='none'">
-      <span class="proj-tag">${p.tag}</span>
-    </div>
-    <div class="proj-body">
-      <div class="proj-name">${p.name}</div>
-      <div class="proj-meta">${p.area} · ${p.price} · ${p.priceM}</div>
-      <div class="proj-stats">
-        <div class="proj-stat">
-          <div class="l">Yield</div>
-          <div class="v ${p.yieldUp?'up':'down'}">${p.yield}</div>
-        </div>
-        <div class="proj-stat">
-          <div class="l">vs Baseline</div>
-          <div class="v ${p.vsBaseUp?'up':'down'}">${p.vsBase}</div>
-        </div>
-        <div class="proj-stat">
-          <div class="l">Sentiment</div>
-          <div class="v">${p.sent}</div>
-        </div>
-      </div>
-    </div>
-  </div>
-`).join('');
-
-/* ============ TOOLS TABS ============ */
-document.querySelectorAll('#tools-tabs button').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    document.querySelectorAll('#tools-tabs button').forEach(b=>b.classList.remove('active'));
-    btn.classList.add('active');
-    document.querySelectorAll('.tool-panel').forEach(p=>p.classList.remove('active'));
-    document.querySelector(`.tool-panel[data-panel="${btn.dataset.tool}"]`).classList.add('active');
+/* Renter mobile menu trigger */
+const menuRenter = document.getElementById('menu-renter');
+if(menuRenter){
+  menuRenter.addEventListener('click', ()=>{
+    const sb = document.getElementById('r-sidebar');
+    const ov = document.getElementById('sidebarOverlay');
+    if(sb) sb.classList.add('open');
+    if(ov) ov.classList.add('show');
   });
-});
-
-/* ============ YIELD CALCULATOR ============ */
-const fmt=n=>'฿'+Math.round(n).toLocaleString('en-US');
-const fmtSign=n=>(n<0?'−':'')+fmt(Math.abs(n));
-function calcYield(){
-  const price=+document.getElementById('y-price').value||0;
-  const rent=+document.getElementById('y-rent').value||0;
-  const size=+document.getElementById('y-size').value||0;
-  const vac=+document.getElementById('y-vac').value/100;
-  const cam=+document.getElementById('y-cam').value*size*12;
-  const tax=+document.getElementById('y-tax').value;
-  const maintP=+document.getElementById('y-maint').value/100;
-  const mgmtP=+document.getElementById('y-mgmt').value/100;
-  document.getElementById('y-vac-l').textContent=(vac*100).toFixed(0)+'%';
-  const grossRev=rent*12;
-  const vacAmt=grossRev*vac;
-  const effRev=grossRev-vacAmt;
-  const otherCost=effRev*(maintP+mgmtP);
-  const totalExp=vacAmt+cam+tax+otherCost;
-  const netCF=grossRev-totalExp;
-  const gross=price?(grossRev/price*100):0;
-  const net=price?(netCF/price*100):0;
-  document.getElementById('y-result').textContent=net.toFixed(2);
-  document.getElementById('y-gross').textContent=gross.toFixed(2)+'%';
-  document.getElementById('y-rev').textContent=fmt(grossRev);
-  document.getElementById('y-vac-amt').textContent='−'+fmt(vacAmt);
-  document.getElementById('y-cam-amt').textContent='−'+fmt(cam);
-  document.getElementById('y-tax-amt').textContent='−'+fmt(tax);
-  document.getElementById('y-other-amt').textContent='−'+fmt(otherCost);
-  document.getElementById('y-net').textContent=fmt(netCF);
 }
-['y-price','y-rent','y-size','y-vac','y-cam','y-tax','y-maint','y-mgmt'].forEach(id=>{
-  document.getElementById(id).addEventListener('input',calcYield);
-});
-calcYield();
 
-/* ============ MORTGAGE CALCULATOR ============ */
-function calcMortgage(){
-  const price=+document.getElementById('m-price').value||0;
-  const dpPct=+document.getElementById('m-dp').value/100;
-  const rate=+document.getElementById('m-rate').value/100/12;
-  const term=+document.getElementById('m-term').value*12;
-  const income=+document.getElementById('m-income').value||1;
-  const dp=price*dpPct;
-  const loan=price-dp;
-  document.getElementById('m-dp-l').textContent=(dpPct*100).toFixed(0)+'% ('+fmt(dp)+')';
-  let pmt=0;
-  if(rate>0&&term>0)pmt=loan*rate/(1-Math.pow(1+rate,-term));
-  else if(term>0)pmt=loan/term;
-  const total=pmt*term;
-  const interest=total-loan;
-  const dsr=income?(pmt/income*100):0;
-  document.getElementById('m-result').textContent=fmt(pmt);
-  document.getElementById('m-loan').textContent=fmt(loan);
-  document.getElementById('m-interest').textContent=fmt(interest);
-  document.getElementById('m-total').textContent=fmt(total);
-  const dsrEl=document.getElementById('m-dsr');
-  dsrEl.textContent=dsr.toFixed(1)+'%';
-  dsrEl.className='v '+(dsr>50?'down':dsr>40?'':'up');
-}
-['m-price','m-dp','m-rate','m-term','m-income'].forEach(id=>{
-  document.getElementById(id).addEventListener('input',calcMortgage);
-});
-calcMortgage();
-
-/* ============ TAX CALCULATOR ============ */
-function calcTax(){
-  const price=+document.getElementById('t-price').value||0;
-  const years=+document.getElementById('t-years').value||0;
-  const burden=document.getElementById('t-burden').value;
-  const primary=document.getElementById('t-primary').value==='yes';
-  const transfer=price*0.02;
-  const useSBT=years<5&&!primary;
-  const sbt=useSBT?price*0.033:0;
-  const stamp=useSBT?0:price*0.005;
-  // simplified WHT — progressive based on years
-  const baseRates={1:0.05,2:0.07,3:0.09,4:0.11,5:0.13};
-  const whtRate=primary?0.03:(baseRates[Math.min(years,5)]||0.13);
-  const wht=price*whtRate*0.4; // simplified deduction
-  const sellerCost=sbt+stamp+wht+(burden==='split'?transfer/2:burden==='seller'?transfer:0);
-  const buyerCost=burden==='split'?transfer/2:burden==='buyer'?transfer:0;
-  const total=sellerCost+buyerCost;
-  document.getElementById('t-result').textContent=fmt(total);
-  document.getElementById('t-transfer').textContent=fmt(transfer);
-  document.getElementById('t-sbt').textContent=fmt(sbt);
-  document.getElementById('t-stamp').textContent=fmt(stamp);
-  document.getElementById('t-wht').textContent=fmt(wht);
-  document.getElementById('t-seller').textContent=fmt(sellerCost);
-  document.getElementById('t-buyer').textContent=fmt(buyerCost);
-}
-['t-price','t-years','t-burden','t-primary'].forEach(id=>{
-  document.getElementById(id).addEventListener('input',calcTax);
-  document.getElementById(id).addEventListener('change',calcTax);
-});
-calcTax();
-
-/* ============ PORTFOLIO ============ */
-let portfolio=[
-  {name:'Noble Reveal Thonglor',area:'Thonglor',price:14000000,rent:35000},
-  {name:'Aspire Ari',area:'Ari',price:6500000,rent:18000},
-  {name:'Ideo Mobi On Nut',area:'On Nut',price:4200000,rent:13000}
-];
-function renderPortfolio(){
-  const tb=document.getElementById('port-body');
-  tb.innerHTML=portfolio.map((p,i)=>{
-    const yieldP=p.price?((p.rent*12*0.85-p.price*0.005)/p.price*100):0;
-    const cf=p.rent*12*0.85-p.price*0.005;
-    return `<tr>
-      <td><input type="text" value="${p.name}" data-i="${i}" data-k="name" style="background:none;border:none;color:var(--text-primary);font-family:inherit;font-size:12.5px;width:100%"></td>
-      <td><input type="text" value="${p.area}" data-i="${i}" data-k="area" style="background:none;border:none;color:var(--text-secondary);font-family:inherit;font-size:12.5px;width:100%"></td>
-      <td class="num"><input type="number" value="${p.price}" data-i="${i}" data-k="price" style="background:none;border:none;color:var(--text-primary);font-family:var(--font-mono);font-size:12.5px;width:100%;text-align:right"></td>
-      <td class="num"><input type="number" value="${p.rent}" data-i="${i}" data-k="rent" style="background:none;border:none;color:var(--text-primary);font-family:var(--font-mono);font-size:12.5px;width:100%;text-align:right"></td>
-      <td class="num ${yieldP>=5?'up':yieldP>=3.5?'':'down'}">${yieldP.toFixed(2)}%</td>
-      <td class="num ${cf>0?'up':'down'}">${fmtSign(cf)}</td>
-      <td><button class="btn btn-danger" data-del="${i}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button></td>
-    </tr>`;
-  }).join('');
-  // Bind input changes
-  tb.querySelectorAll('input').forEach(inp=>{
-    inp.addEventListener('input',()=>{
-      const i=+inp.dataset.i,k=inp.dataset.k;
-      portfolio[i][k]=k==='price'||k==='rent'?+inp.value:inp.value;
-      updateTotals();
-    });
+/* Investor mobile menu trigger */
+const menuInvestor = document.getElementById('menu-investor');
+if(menuInvestor){
+  menuInvestor.addEventListener('click', ()=>{
+    const sb = document.querySelector('#investor-view .sidebar');
+    const ov = document.getElementById('sidebar-overlay');
+    if(sb) sb.classList.toggle('open');
+    if(ov) ov.classList.toggle('show');
   });
-  tb.querySelectorAll('[data-del]').forEach(btn=>{
-    btn.addEventListener('click',()=>{
-      portfolio.splice(+btn.dataset.del,1);renderPortfolio();
-    });
-  });
-  updateTotals();
-}
-function updateTotals(){
-  const totalVal=portfolio.reduce((s,p)=>s+p.price,0);
-  const totalRent=portfolio.reduce((s,p)=>s+p.rent*12,0);
-  const totalCF=portfolio.reduce((s,p)=>s+(p.rent*12*0.85-p.price*0.005),0);
-  const avgYield=totalVal?((totalCF/totalVal)*100).toFixed(2)+'%':'—';
-  document.getElementById('p-value').textContent=fmt(totalVal);
-  document.getElementById('p-rent').textContent=fmt(totalRent);
-  document.getElementById('p-yield').textContent=avgYield;
-  document.getElementById('p-cf').textContent=fmt(totalCF);
-}
-document.getElementById('add-row').addEventListener('click',()=>{
-  portfolio.push({name:'New Property',area:'—',price:5000000,rent:15000});renderPortfolio();
-});
-renderPortfolio();
-
-/* ============ HPI CHART ============ */
-function drawLine(svgId,data,opts={}){
-  const svg=document.getElementById(svgId);
-  if(!svg)return;
-  const w=600,h=240,pad={t:20,r:20,b:30,l:42};
-  const min=opts.min!==undefined?opts.min:Math.min(...data.flat().filter(v=>typeof v==='number'));
-  const max=opts.max!==undefined?opts.max:Math.max(...data.flat().filter(v=>typeof v==='number'));
-  const xN=data[0].length;
-  const x=i=>pad.l+(i/(xN-1))*(w-pad.l-pad.r);
-  const y=v=>pad.t+(1-(v-min)/(max-min))*(h-pad.t-pad.b);
-  const labels=opts.labels||[];
-
-  let html='';
-  // Grid lines
-  for(let i=0;i<=4;i++){
-    const yy=pad.t+(i/4)*(h-pad.t-pad.b);
-    const val=max-(i/4)*(max-min);
-    html+=`<line x1="${pad.l}" y1="${yy}" x2="${w-pad.r}" y2="${yy}" stroke="#1F2A3F" stroke-width="1"/>`;
-    html+=`<text x="${pad.l-8}" y="${yy+3}" font-family="JetBrains Mono" font-size="9" fill="#5C6779" text-anchor="end">${opts.fmt?opts.fmt(val):val.toFixed(0)}</text>`;
-  }
-  // X labels
-  if(labels.length){
-    const step=Math.ceil(xN/6);
-    for(let i=0;i<xN;i+=step){
-      html+=`<text x="${x(i)}" y="${h-pad.b+14}" font-family="JetBrains Mono" font-size="9" fill="#5C6779" text-anchor="middle">${labels[i]}</text>`;
-    }
-  }
-  // Confidence band (if 3 series)
-  if(data.length>=3){
-    const upper=data[1],lower=data[2];
-    let bandPath=`M ${x(0)} ${y(upper[0])}`;
-    for(let i=1;i<xN;i++)bandPath+=` L ${x(i)} ${y(upper[i])}`;
-    for(let i=xN-1;i>=0;i--)bandPath+=` L ${x(i)} ${y(lower[i])}`;
-    bandPath+=' Z';
-    html+=`<path d="${bandPath}" fill="rgba(94,234,212,0.08)" stroke="rgba(94,234,212,0.2)" stroke-width="1" stroke-dasharray="3,3"/>`;
-  }
-  // National avg as dashed
-  if(opts.secondary){
-    const sec=opts.secondary;
-    let p=`M ${x(0)} ${y(sec[0])}`;
-    for(let i=1;i<xN;i++)p+=` L ${x(i)} ${y(sec[i])}`;
-    html+=`<path d="${p}" fill="none" stroke="#60A5FA" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.7"/>`;
-  }
-  // Main line + area gradient
-  const main=data[0];
-  let path=`M ${x(0)} ${y(main[0])}`;
-  for(let i=1;i<xN;i++){
-    const cpx1=x(i-1)+(x(i)-x(i-1))/2;
-    const cpy1=y(main[i-1]);
-    const cpx2=x(i-1)+(x(i)-x(i-1))/2;
-    const cpy2=y(main[i]);
-    path+=` C ${cpx1} ${cpy1}, ${cpx2} ${cpy2}, ${x(i)} ${y(main[i])}`;
-  }
-  const areaPath=path+` L ${x(xN-1)} ${h-pad.b} L ${x(0)} ${h-pad.b} Z`;
-  html+=`<defs>
-    <linearGradient id="${svgId}-grad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#5EEAD4" stop-opacity="0.3"/>
-      <stop offset="100%" stop-color="#5EEAD4" stop-opacity="0"/>
-    </linearGradient>
-  </defs>`;
-  html+=`<path d="${areaPath}" fill="url(#${svgId}-grad)"/>`;
-  html+=`<path d="${path}" fill="none" stroke="#5EEAD4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
-  // Last dot
-  html+=`<circle cx="${x(xN-1)}" cy="${y(main[xN-1])}" r="4" fill="#5EEAD4" stroke="#0B1220" stroke-width="2"/>`;
-  html+=`<circle cx="${x(xN-1)}" cy="${y(main[xN-1])}" r="9" fill="#5EEAD4" opacity="0.2"/>`;
-
-  svg.innerHTML=html;
 }
 
-const months=['Apr 24','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan 25','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan 26','Feb','Mar'];
-const hpi=[100,100.4,101.1,101.8,102.2,102.6,103.4,103.8,104.5,104.9,105.4,105.8,106.2,106.6,107.1,107.4,107.8,108.2,108.5,108.7,108.9,109.2,109.5,109.7];
-const hpiUp=hpi.map(v=>v+1.4);
-const hpiLow=hpi.map(v=>v-1.2);
-const hpiNat=[100,100.2,100.5,100.7,101.0,101.2,101.5,101.7,102.0,102.2,102.5,102.7,103.0,103.2,103.4,103.6,103.8,104.0,104.2,104.3,104.5,104.7,104.9,105.0];
-drawLine('chart-hpi',[hpi,hpiUp,hpiLow],{labels:months,secondary:hpiNat,min:98,max:112,fmt:v=>v.toFixed(0)});
-
-/* ============ TAKE-UP CHART ============ */
-function drawTakeup(){
-  const svg=document.getElementById('chart-takeup');
-  if(!svg)return;
-  const w=600,h=240,pad={t:20,r:42,b:30,l:42};
-  const months12=['May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar','Apr'];
-  const takeup=[68,71,72,70,73,75,76,74,77,76,78,78];
-  const supply=[1200,1100,1350,1280,1400,1500,1620,1550,1480,1700,1650,1750];
-  const xN=months12.length;
-  const xx=i=>pad.l+(i/(xN-1))*(w-pad.l-pad.r);
-  const y1=v=>pad.t+(1-(v-60)/30)*(h-pad.t-pad.b);
-  const sMax=2000,sMin=1000;
-  const y2=v=>pad.t+(1-(v-sMin)/(sMax-sMin))*(h-pad.t-pad.b);
-
-  let html='';
-  for(let i=0;i<=4;i++){
-    const yy=pad.t+(i/4)*(h-pad.t-pad.b);
-    const val=90-(i/4)*30;
-    html+=`<line x1="${pad.l}" y1="${yy}" x2="${w-pad.r}" y2="${yy}" stroke="#1F2A3F" stroke-width="1"/>`;
-    html+=`<text x="${pad.l-8}" y="${yy+3}" font-family="JetBrains Mono" font-size="9" fill="#5C6779" text-anchor="end">${val.toFixed(0)}%</text>`;
-    const valR=2000-(i/4)*1000;
-    html+=`<text x="${w-pad.r+6}" y="${yy+3}" font-family="JetBrains Mono" font-size="9" fill="#5C6779" text-anchor="start">${(valR/1000).toFixed(1)}k</text>`;
-  }
-  for(let i=0;i<xN;i+=2){
-    html+=`<text x="${xx(i)}" y="${h-pad.b+14}" font-family="JetBrains Mono" font-size="9" fill="#5C6779" text-anchor="middle">${months12[i]}</text>`;
-  }
-  // Bars (supply)
-  const bw=(w-pad.l-pad.r)/xN*0.5;
-  supply.forEach((v,i)=>{
-    const bh=h-pad.b-y2(v);
-    html+=`<rect x="${xx(i)-bw/2}" y="${y2(v)}" width="${bw}" height="${bh}" fill="#FBBF24" opacity="0.35" rx="2"/>`;
-  });
-  // Line (takeup)
-  let path=`M ${xx(0)} ${y1(takeup[0])}`;
-  for(let i=1;i<xN;i++){
-    const cpx1=xx(i-1)+(xx(i)-xx(i-1))/2;
-    path+=` C ${cpx1} ${y1(takeup[i-1])}, ${cpx1} ${y1(takeup[i])}, ${xx(i)} ${y1(takeup[i])}`;
-  }
-  html+=`<path d="${path}" fill="none" stroke="#5EEAD4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
-  takeup.forEach((v,i)=>{
-    html+=`<circle cx="${xx(i)}" cy="${y1(v)}" r="3" fill="#5EEAD4" stroke="#0B1220" stroke-width="1.5"/>`;
-  });
-  svg.innerHTML=html;
-}
-drawTakeup();
-
-/* ============ ARCHETYPE SCATTER ============ */
-function drawScatter(){
-  const svg=document.getElementById('chart-scatter');
-  if(!svg)return;
-  const w=600,h=280,pad={t:20,r:20,b:36,l:50};
-  // x = price ฿/sqm, y = deviation from baseline %
-  const cats=[
-    {label:'Studio',color:'#A78BFA',data:[[85,-12],[92,-8],[98,-5],[105,2],[110,8],[88,-15]]},
-    {label:'1BR Std',color:'#5EEAD4',data:[[125,-3],[140,-1],[155,3],[148,-2],[165,5],[172,8],[138,-5],[160,4]]},
-    {label:'2BR Premium',color:'#60A5FA',data:[[170,-2],[185,4],[195,6],[210,10],[180,-1],[200,8]]},
-    {label:'Penthouse',color:'#FBBF24',data:[[220,12],[245,18],[270,22],[290,28]]}
-  ];
-  const xMin=70,xMax=320;
-  const yMin=-25,yMax=35;
-  const xx=v=>pad.l+(v-xMin)/(xMax-xMin)*(w-pad.l-pad.r);
-  const yy=v=>pad.t+(1-(v-yMin)/(yMax-yMin))*(h-pad.t-pad.b);
-
-  let html='';
-  // Grid
-  for(let i=0;i<=4;i++){
-    const yp=pad.t+(i/4)*(h-pad.t-pad.b);
-    const val=yMax-(i/4)*(yMax-yMin);
-    html+=`<line x1="${pad.l}" y1="${yp}" x2="${w-pad.r}" y2="${yp}" stroke="#1F2A3F"/>`;
-    html+=`<text x="${pad.l-8}" y="${yp+3}" font-size="9" font-family="JetBrains Mono" fill="#5C6779" text-anchor="end">${val>0?'+':''}${val.toFixed(0)}%</text>`;
-  }
-  for(let i=0;i<=5;i++){
-    const xp=pad.l+(i/5)*(w-pad.l-pad.r);
-    const val=xMin+(i/5)*(xMax-xMin);
-    html+=`<line x1="${xp}" y1="${pad.t}" x2="${xp}" y2="${h-pad.b}" stroke="#1F2A3F" opacity="0.5"/>`;
-    html+=`<text x="${xp}" y="${h-pad.b+14}" font-size="9" font-family="JetBrains Mono" fill="#5C6779" text-anchor="middle">฿${val.toFixed(0)}K</text>`;
-  }
-  // Baseline at y=0
-  html+=`<line x1="${pad.l}" y1="${yy(0)}" x2="${w-pad.r}" y2="${yy(0)}" stroke="#5EEAD4" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>`;
-  html+=`<text x="${w-pad.r-4}" y="${yy(0)-4}" font-size="9" font-family="JetBrains Mono" fill="#5EEAD4" text-anchor="end" opacity="0.8">baseline</text>`;
-  // Axis labels
-  html+=`<text x="${w/2}" y="${h-4}" font-size="10" fill="#8B97AB" text-anchor="middle">Price ฿/sqm</text>`;
-  html+=`<text x="${pad.l-30}" y="${h/2}" font-size="10" fill="#8B97AB" text-anchor="middle" transform="rotate(-90 ${pad.l-30} ${h/2})">Deviation %</text>`;
-  // Points
-  cats.forEach(c=>{
-    c.data.forEach(([px,py])=>{
-      html+=`<circle cx="${xx(px)}" cy="${yy(py)}" r="5" fill="${c.color}" opacity="0.85" stroke="${c.color}" stroke-width="0.5">
-        <title>${c.label} · ฿${px}K · ${py>0?'+':''}${py}%</title>
-      </circle>`;
-      html+=`<circle cx="${xx(px)}" cy="${yy(py)}" r="9" fill="${c.color}" opacity="0.15"/>`;
-    });
-  });
-  svg.innerHTML=html;
-}
-drawScatter();
-
-/* ============ DOM BARS ============ */
-const domData=[
-  {name:'Asok',val:55,max:120},
-  {name:'Thonglor',val:62,max:120},
-  {name:'Phrom Phong',val:58,max:120},
-  {name:'Ari',val:71,max:120},
-  {name:'Phaya Thai',val:75,max:120},
-  {name:'Ratchada',val:84,max:120},
-  {name:'On Nut',val:88,max:120},
-  {name:'Bang Sue',val:108,max:120}
-];
-document.getElementById('dom-bars').innerHTML=domData.map(d=>`
-  <div class="dom-row">
-    <div class="name">${d.name}</div>
-    <div class="track"><div class="fill" style="width:${(d.val/d.max)*100}%;${d.val>80?'background:linear-gradient(90deg,#FBBF24,#FB7185)':''}"></div></div>
-    <div class="num">${d.val}d</div>
-  </div>
-`).join('');
-
-/* ============ ESC KEY ============ */
-document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){
-    sidebar.classList.remove('open');overlay.classList.remove('show');
-  }
-});
-
-/* ============ Resize map after layout settles ============ */
-window.addEventListener('load',()=>{setTimeout(()=>{if(map)map.invalidateSize()},200)});
 </script>
 <script>
-/* ============ RENTER VIEW JS (originally from tenant-listing.html) ============ */
+/* ============ GLOBAL ERROR LOGGER ============ */
+window.addEventListener('error', function(e){
+  if(e.error){
+    console.error('[propdecoded] error:', e.error.message, '\n', e.error.stack);
+  } else {
+    console.error('[propdecoded] script error:', e.filename, e.lineno, e.colno);
+  }
+});
+window.addEventListener('unhandledrejection', function(e){
+  console.error('[propdecoded] unhandled rejection:', e.reason);
+});
+</script>
+<script>
+/* ============ RENTER VIEW JS ============ */
 (function(){
+try {
 
 /* ===================== MOCK DATA ===================== */
 const LISTINGS = [
@@ -4095,7 +4243,619 @@ document.addEventListener('keydown', (e) => {
 initFilters();
 renderListings();
 
+} catch(e) {
+  console.error('[propdecoded] Renter JS error:', e.message, '\n', e.stack);
+}
 })();
+</script>
+<script>
+/* ============ INVESTOR VIEW JS (deferred init) ============ */
+window.__initInvestor = function(){
+try {
+
+/* ============ MOBILE MENU ============ */
+/* mobile menu — declarations kept, click handler from unified topbar */
+const sidebar=document.querySelector('#investor-view .sidebar');
+const overlay=document.getElementById('sidebar-overlay');
+
+/* ============ SIDEBAR NAV (scroll spy + click) ============ */
+const navItems=document.querySelectorAll('.nav-item[data-target]');
+navItems.forEach(item=>{
+  item.addEventListener('click',e=>{
+    e.preventDefault();
+    const id=item.dataset.target;
+    document.getElementById(id)?.scrollIntoView({behavior:'smooth'});
+    sidebar.classList.remove('open');overlay.classList.remove('show');
+  });
+});
+const sectionMap={
+  home:'home',explore:'explore',projects:'projects',tools:'tools',
+  lens:'lens',analytics:'analytics',legal:'legal',methodology:'methodology',contact:'contact'
+};
+const sections=Object.values(sectionMap).map(id=>document.getElementById(id)).filter(Boolean);
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      const id=entry.target.id;
+      navItems.forEach(n=>n.classList.toggle('active',n.dataset.target===id));
+    }
+  });
+},{rootMargin:'-30% 0px -60% 0px'});
+sections.forEach(s=>observer.observe(s));
+
+/* ============ MODE TOGGLE handled below in main ============ */
+/* ============ AREA DATA ============ */
+const areas={
+  thonglor:{name:'Thonglor / Sukhumvit 55',lat:13.7237,lng:100.5836,grade:'Grade A',
+    min:140,mid:180,max:240,baseline:50,marker:62,
+    yield:'4.8%',yieldD:'+0.3%',dom:62,domD:'vs 78 city avg',sent:'82%',sentD:'2,341 reviews',flood:'Low',
+    heat:[[13.7237,100.5836,1],[13.7250,100.5820,0.9],[13.7220,100.5850,0.85]]},
+  sukhumvit:{name:'Sukhumvit / Asok',lat:13.7370,lng:100.5602,grade:'Grade A',
+    min:130,mid:170,max:230,baseline:50,marker:58,
+    yield:'5.1%',yieldD:'+0.2%',dom:55,domD:'vs 78 city avg',sent:'79%',sentD:'3,108 reviews',flood:'Low'},
+  ari:{name:'Ari / Saphan Khwai',lat:13.7798,lng:100.5440,grade:'Grade B+',
+    min:95,mid:125,max:170,baseline:50,marker:55,
+    yield:'5.3%',yieldD:'+0.4%',dom:71,domD:'vs 78 city avg',sent:'85%',sentD:'987 reviews',flood:'Low'},
+  ratchada:{name:'Ratchada / Huai Khwang',lat:13.7681,lng:100.5740,grade:'Grade B',
+    min:80,mid:105,max:140,baseline:50,marker:48,
+    yield:'5.7%',yieldD:'+0.5%',dom:84,domD:'vs 78 city avg',sent:'76%',sentD:'1,452 reviews',flood:'Medium'},
+  onnut:{name:'On Nut / Phra Khanong',lat:13.7058,lng:100.6017,grade:'Grade B',
+    min:75,mid:95,max:130,baseline:50,marker:42,
+    yield:'5.9%',yieldD:'+0.6%',dom:88,domD:'vs 78 city avg',sent:'74%',sentD:'1,108 reviews',flood:'Medium'}
+};
+
+/* ============ MAP INIT (with graceful fallback) ============ */
+function initMap(){
+  if(typeof L==='undefined'){
+    // Fallback: render static placeholder so the rest of the page works
+    const el=document.getElementById('map');
+    el.innerHTML=`
+      <div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:radial-gradient(600px 300px at 50% 50%,rgba(47,93,80,0.06),transparent);text-align:center;padding:40px">
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#2F5D50" stroke-width="1.5" opacity="0.7"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <div style="font-family:var(--font-display);font-weight:600;font-size:16px;color:var(--text-primary)">Interactive Map</div>
+        <div style="font-size:12.5px;color:var(--text-muted);max-width:380px;line-height:1.55">
+          แผนที่จะโหลดเมื่อเปิดในเบราว์เซอร์ที่เข้าถึง CDN ได้<br>
+          <span style="color:var(--text-dim);font-size:11.5px">หากใช้ Leaflet ไม่ได้ในสภาพแวดล้อมนี้ — ดาวน์โหลดไฟล์แล้วเปิดในเบราว์เซอร์ตรง ๆ จะใช้ได้ปกติ</span>
+        </div>
+      </div>`;
+    el.style.display='flex';
+    el.style.alignItems='stretch';
+    // Disable layer toggle buttons
+    document.querySelectorAll('.map-control-btn').forEach(b=>{b.disabled=true;b.style.opacity='0.4';b.style.cursor='not-allowed'});
+    return null;
+  }
+
+  const m=L.map('map',{zoomControl:true,attributionControl:true}).setView([13.7470,100.5800],12.2);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{
+    attribution:'© OpenStreetMap contributors, © CARTO',
+    subdomains:'abcd',maxZoom:19
+  }).addTo(m);
+  return m;
+}
+
+const map=initMap(); window.__investorMap = map;
+
+/* Heat layer (price intensity around Sukhumvit corridor) */
+const heatPoints=[
+  [13.7237,100.5836,1.0],[13.7290,100.5780,0.95],[13.7370,100.5602,0.92],[13.7390,100.5640,0.88],
+  [13.7430,100.5450,0.7],[13.7460,100.5320,0.65],[13.7798,100.5440,0.78],[13.7900,100.5400,0.6],
+  [13.7681,100.5740,0.6],[13.7700,100.5790,0.55],[13.7058,100.6017,0.55],[13.6960,100.6090,0.5],
+  [13.7220,100.5290,0.55],[13.7280,100.5180,0.52],[13.7510,100.5970,0.6],[13.7556,100.5418,0.5],
+  [13.7220,100.5350,0.6],[13.7050,100.5560,0.45],[13.7500,100.4920,0.4],[13.7850,100.5640,0.55]
+];
+let heat=null;
+if(map && typeof L.heatLayer==='function'){
+  heat=L.heatLayer(heatPoints,{
+    radius:35,blur:30,maxZoom:14,
+    gradient:{0.0:'#4A7B8B',0.3:'#5C9685',0.5:'#2F7A4F',0.75:'#C4943A',1.0:'#A85541'}
+  }).addTo(map);
+}
+
+/* Stations */
+const stations=[
+  {name:'BTS Asok',code:'E4',lat:13.7370,lng:100.5602},
+  {name:'BTS Thonglor',code:'E6',lat:13.7237,lng:100.5836},
+  {name:'BTS Phrom Phong',code:'E5',lat:13.7305,lng:100.5697},
+  {name:'BTS Ari',code:'N5',lat:13.7798,lng:100.5440},
+  {name:'BTS On Nut',code:'E9',lat:13.7058,lng:100.6017},
+  {name:'MRT Sukhumvit',code:'BL',lat:13.7376,lng:100.5614},
+  {name:'MRT Huai Khwang',code:'BL',lat:13.7681,lng:100.5740},
+  {name:'BTS Phaya Thai',code:'N2',lat:13.7570,lng:100.5341}
+];
+if(map){
+  stations.forEach(s=>{
+    const icon=L.divIcon({
+      html:`<div class="station-marker">${s.code}</div>`,
+      className:'',iconSize:[22,22],iconAnchor:[11,11]
+    });
+    L.marker([s.lat,s.lng],{icon}).addTo(map).bindPopup(
+      `<div class="popup-title">${s.name}</div>
+       <div class="popup-row"><span>Walk distance</span><b>0–600m</b></div>
+       <div class="popup-row"><span>Avg ฿/sqm radius</span><b>฿165–195K</b></div>`
+    );
+  });
+}
+
+/* Area markers */
+if(map){
+  Object.entries(areas).forEach(([key,a])=>{
+    const icon=L.divIcon({
+      html:`<div class="area-marker">${a.name.split(' /')[0]} · ฿${a.mid}K</div>`,
+      className:'',iconSize:[null,null],iconAnchor:[40,12]
+    });
+    L.marker([a.lat,a.lng],{icon}).addTo(map).bindPopup(
+      `<div class="popup-title">${a.name}</div>
+       <div class="popup-row"><span>Range ฿/sqm</span><b>฿${a.min}K – ฿${a.max}K</b></div>
+       <div class="popup-row"><span>Yield</span><b>${a.yield}</b></div>
+       <div class="popup-row"><span>DOM</span><b>${a.dom} วัน</b></div>
+       <div class="popup-row"><span>Sentiment</span><b>${a.sent}</b></div>`
+    ).on('click',()=>selectArea(key));
+  });
+}
+
+/* Map layer toggle */
+document.querySelectorAll('.map-control-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    if(!map||!heat||typeof L==='undefined'||typeof L.heatLayer!=='function')return;
+    document.querySelectorAll('.map-control-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const layer=btn.dataset.layer;
+    map.removeLayer(heat);
+    let gradient,points;
+    if(layer==='yield'){
+      gradient={0.0:'#7C5BA8',0.5:'#5C9685',1.0:'#2F7A4F'};
+      points=heatPoints.map(p=>[p[0],p[1],1.1-p[2]]); // inverse — lower price often higher yield
+    }else if(layer==='risk'){
+      gradient={0.0:'#2F7A4F',0.5:'#C4943A',1.0:'#A85541'};
+      points=[
+        [13.7681,100.5740,0.6],[13.7700,100.5790,0.55],[13.7058,100.6017,0.7],
+        [13.6960,100.6090,0.65],[13.7510,100.5970,0.5],[13.6850,100.5500,0.8],
+        [13.6750,100.5350,0.75],[13.6900,100.5750,0.6]
+      ];
+    }else{
+      gradient={0.0:'#4A7B8B',0.3:'#5C9685',0.5:'#2F7A4F',0.75:'#C4943A',1.0:'#A85541'};
+      points=heatPoints;
+    }
+    heat=L.heatLayer(points,{radius:35,blur:30,maxZoom:14,gradient}).addTo(map);
+  });
+});
+
+/* ============ AREA SELECTOR ============ */
+function selectArea(key){
+  const a=areas[key];if(!a)return;
+  document.querySelectorAll('#area-selector button').forEach(b=>b.classList.toggle('active',b.dataset.area===key));
+  document.getElementById('area-name').textContent=a.name;
+  document.getElementById('area-grade').textContent=a.grade;
+  document.getElementById('area-min').textContent=a.min+'K';
+  document.getElementById('area-mid').textContent=a.mid+'K';
+  document.getElementById('area-max').textContent=a.max+'K';
+  document.getElementById('area-baseline').style.left=a.baseline+'%';
+  document.getElementById('area-marker').style.left=a.marker+'%';
+  document.getElementById('area-yield').textContent=a.yield;
+  document.getElementById('area-yield-d').textContent=a.yieldD;
+  document.getElementById('area-dom').textContent=a.dom;
+  document.getElementById('area-dom-d').textContent=a.domD;
+  document.getElementById('area-sent').textContent=a.sent;
+  document.getElementById('area-sent-d').textContent=a.sentD;
+  const fld=document.getElementById('area-flood');
+  fld.textContent=a.flood;
+  fld.style.color=a.flood==='Low'?'var(--good)':a.flood==='Medium'?'var(--warn)':'var(--bad)';
+  if(map)map.flyTo([a.lat,a.lng],13.5,{duration:0.8});
+}
+document.querySelectorAll('#area-selector button').forEach(b=>{
+  b.addEventListener('click',()=>selectArea(b.dataset.area));
+});
+
+/* ============ PROJECTS ============ */
+const projects=[
+  {name:'Noble Reveal Thonglor',area:'Thonglor · BTS 8min',price:'฿28M',priceM:'฿185K/sqm',
+   yield:'4.7%',yieldUp:true,vsBase:'+3.2%',vsBaseUp:true,sent:'82%',
+   img:'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=400&q=80',tag:'Premium'},
+  {name:'Aspire Ari',area:'Ari · BTS 7min',price:'฿8.5M',priceM:'฿128K/sqm',
+   yield:'5.4%',yieldUp:true,vsBase:'−1.8%',vsBaseUp:false,sent:'86%',
+   img:'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=400&q=80',tag:'Value'},
+  {name:'The Line Sukhumvit 71',area:'Ekkamai · BTS 6min',price:'฿14M',priceM:'฿172K/sqm',
+   yield:'4.9%',yieldUp:true,vsBase:'+1.2%',vsBaseUp:true,sent:'78%',
+   img:'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400&q=80',tag:'Stable'},
+  {name:'Whizdom Avenue Ratchada',area:'Ratchada · MRT 12min',price:'฿7.2M',priceM:'฿96K/sqm',
+   yield:'5.8%',yieldUp:true,vsBase:'−4.1%',vsBaseUp:false,sent:'74%',
+   img:'https://images.unsplash.com/photo-1515263487990-61b07816b324?w=400&q=80',tag:'High Yield'},
+  {name:'Ideo Mobi Sukhumvit 81',area:'On Nut · BTS 4min',price:'฿5.9M',priceM:'฿110K/sqm',
+   yield:'5.6%',yieldUp:true,vsBase:'+0.8%',vsBaseUp:true,sent:'72%',
+   img:'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=400&q=80',tag:'Entry'},
+  {name:'Rhythm Ekkamai Estate',area:'Ekkamai · BTS 9min',price:'฿18M',priceM:'฿178K/sqm',
+   yield:'4.6%',yieldUp:false,vsBase:'+5.4%',vsBaseUp:true,sent:'80%',
+   img:'https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=400&q=80',tag:'Mature'}
+];
+const pg=document.getElementById('proj-grid');
+pg.innerHTML=projects.map(p=>`
+  <div class="proj-card">
+    <div class="proj-img">
+      <img src="${p.img}" alt="${p.name}" onerror="this.style.display='none'">
+      <span class="proj-tag">${p.tag}</span>
+    </div>
+    <div class="proj-body">
+      <div class="proj-name">${p.name}</div>
+      <div class="proj-meta">${p.area} · ${p.price} · ${p.priceM}</div>
+      <div class="proj-stats">
+        <div class="proj-stat">
+          <div class="l">Yield</div>
+          <div class="v ${p.yieldUp?'up':'down'}">${p.yield}</div>
+        </div>
+        <div class="proj-stat">
+          <div class="l">vs Baseline</div>
+          <div class="v ${p.vsBaseUp?'up':'down'}">${p.vsBase}</div>
+        </div>
+        <div class="proj-stat">
+          <div class="l">Sentiment</div>
+          <div class="v">${p.sent}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+`).join('');
+
+/* ============ TOOLS TABS ============ */
+document.querySelectorAll('#tools-tabs button').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('#tools-tabs button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.tool-panel').forEach(p=>p.classList.remove('active'));
+    document.querySelector(`.tool-panel[data-panel="${btn.dataset.tool}"]`).classList.add('active');
+  });
+});
+
+/* ============ YIELD CALCULATOR ============ */
+const fmt=n=>'฿'+Math.round(n).toLocaleString('en-US');
+const fmtSign=n=>(n<0?'−':'')+fmt(Math.abs(n));
+function calcYield(){
+  const price=+document.getElementById('y-price').value||0;
+  const rent=+document.getElementById('y-rent').value||0;
+  const size=+document.getElementById('y-size').value||0;
+  const vac=+document.getElementById('y-vac').value/100;
+  const cam=+document.getElementById('y-cam').value*size*12;
+  const tax=+document.getElementById('y-tax').value;
+  const maintP=+document.getElementById('y-maint').value/100;
+  const mgmtP=+document.getElementById('y-mgmt').value/100;
+  document.getElementById('y-vac-l').textContent=(vac*100).toFixed(0)+'%';
+  const grossRev=rent*12;
+  const vacAmt=grossRev*vac;
+  const effRev=grossRev-vacAmt;
+  const otherCost=effRev*(maintP+mgmtP);
+  const totalExp=vacAmt+cam+tax+otherCost;
+  const netCF=grossRev-totalExp;
+  const gross=price?(grossRev/price*100):0;
+  const net=price?(netCF/price*100):0;
+  document.getElementById('y-result').textContent=net.toFixed(2);
+  document.getElementById('y-gross').textContent=gross.toFixed(2)+'%';
+  document.getElementById('y-rev').textContent=fmt(grossRev);
+  document.getElementById('y-vac-amt').textContent='−'+fmt(vacAmt);
+  document.getElementById('y-cam-amt').textContent='−'+fmt(cam);
+  document.getElementById('y-tax-amt').textContent='−'+fmt(tax);
+  document.getElementById('y-other-amt').textContent='−'+fmt(otherCost);
+  document.getElementById('y-net').textContent=fmt(netCF);
+}
+['y-price','y-rent','y-size','y-vac','y-cam','y-tax','y-maint','y-mgmt'].forEach(id=>{
+  document.getElementById(id).addEventListener('input',calcYield);
+});
+calcYield();
+
+/* ============ MORTGAGE CALCULATOR ============ */
+function calcMortgage(){
+  const price=+document.getElementById('m-price').value||0;
+  const dpPct=+document.getElementById('m-dp').value/100;
+  const rate=+document.getElementById('m-rate').value/100/12;
+  const term=+document.getElementById('m-term').value*12;
+  const income=+document.getElementById('m-income').value||1;
+  const dp=price*dpPct;
+  const loan=price-dp;
+  document.getElementById('m-dp-l').textContent=(dpPct*100).toFixed(0)+'% ('+fmt(dp)+')';
+  let pmt=0;
+  if(rate>0&&term>0)pmt=loan*rate/(1-Math.pow(1+rate,-term));
+  else if(term>0)pmt=loan/term;
+  const total=pmt*term;
+  const interest=total-loan;
+  const dsr=income?(pmt/income*100):0;
+  document.getElementById('m-result').textContent=fmt(pmt);
+  document.getElementById('m-loan').textContent=fmt(loan);
+  document.getElementById('m-interest').textContent=fmt(interest);
+  document.getElementById('m-total').textContent=fmt(total);
+  const dsrEl=document.getElementById('m-dsr');
+  dsrEl.textContent=dsr.toFixed(1)+'%';
+  dsrEl.className='v '+(dsr>50?'down':dsr>40?'':'up');
+}
+['m-price','m-dp','m-rate','m-term','m-income'].forEach(id=>{
+  document.getElementById(id).addEventListener('input',calcMortgage);
+});
+calcMortgage();
+
+/* ============ TAX CALCULATOR ============ */
+function calcTax(){
+  const price=+document.getElementById('t-price').value||0;
+  const years=+document.getElementById('t-years').value||0;
+  const burden=document.getElementById('t-burden').value;
+  const primary=document.getElementById('t-primary').value==='yes';
+  const transfer=price*0.02;
+  const useSBT=years<5&&!primary;
+  const sbt=useSBT?price*0.033:0;
+  const stamp=useSBT?0:price*0.005;
+  // simplified WHT — progressive based on years
+  const baseRates={1:0.05,2:0.07,3:0.09,4:0.11,5:0.13};
+  const whtRate=primary?0.03:(baseRates[Math.min(years,5)]||0.13);
+  const wht=price*whtRate*0.4; // simplified deduction
+  const sellerCost=sbt+stamp+wht+(burden==='split'?transfer/2:burden==='seller'?transfer:0);
+  const buyerCost=burden==='split'?transfer/2:burden==='buyer'?transfer:0;
+  const total=sellerCost+buyerCost;
+  document.getElementById('t-result').textContent=fmt(total);
+  document.getElementById('t-transfer').textContent=fmt(transfer);
+  document.getElementById('t-sbt').textContent=fmt(sbt);
+  document.getElementById('t-stamp').textContent=fmt(stamp);
+  document.getElementById('t-wht').textContent=fmt(wht);
+  document.getElementById('t-seller').textContent=fmt(sellerCost);
+  document.getElementById('t-buyer').textContent=fmt(buyerCost);
+}
+['t-price','t-years','t-burden','t-primary'].forEach(id=>{
+  document.getElementById(id).addEventListener('input',calcTax);
+  document.getElementById(id).addEventListener('change',calcTax);
+});
+calcTax();
+
+/* ============ PORTFOLIO ============ */
+let portfolio=[
+  {name:'Noble Reveal Thonglor',area:'Thonglor',price:14000000,rent:35000},
+  {name:'Aspire Ari',area:'Ari',price:6500000,rent:18000},
+  {name:'Ideo Mobi On Nut',area:'On Nut',price:4200000,rent:13000}
+];
+function renderPortfolio(){
+  const tb=document.getElementById('port-body');
+  tb.innerHTML=portfolio.map((p,i)=>{
+    const yieldP=p.price?((p.rent*12*0.85-p.price*0.005)/p.price*100):0;
+    const cf=p.rent*12*0.85-p.price*0.005;
+    return `<tr>
+      <td><input type="text" value="${p.name}" data-i="${i}" data-k="name" style="background:none;border:none;color:var(--text-primary);font-family:inherit;font-size:12.5px;width:100%"></td>
+      <td><input type="text" value="${p.area}" data-i="${i}" data-k="area" style="background:none;border:none;color:var(--text-secondary);font-family:inherit;font-size:12.5px;width:100%"></td>
+      <td class="num"><input type="number" value="${p.price}" data-i="${i}" data-k="price" style="background:none;border:none;color:var(--text-primary);font-family:var(--font-mono);font-size:12.5px;width:100%;text-align:right"></td>
+      <td class="num"><input type="number" value="${p.rent}" data-i="${i}" data-k="rent" style="background:none;border:none;color:var(--text-primary);font-family:var(--font-mono);font-size:12.5px;width:100%;text-align:right"></td>
+      <td class="num ${yieldP>=5?'up':yieldP>=3.5?'':'down'}">${yieldP.toFixed(2)}%</td>
+      <td class="num ${cf>0?'up':'down'}">${fmtSign(cf)}</td>
+      <td><button class="btn btn-danger" data-del="${i}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button></td>
+    </tr>`;
+  }).join('');
+  // Bind input changes
+  tb.querySelectorAll('input').forEach(inp=>{
+    inp.addEventListener('input',()=>{
+      const i=+inp.dataset.i,k=inp.dataset.k;
+      portfolio[i][k]=k==='price'||k==='rent'?+inp.value:inp.value;
+      updateTotals();
+    });
+  });
+  tb.querySelectorAll('[data-del]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      portfolio.splice(+btn.dataset.del,1);renderPortfolio();
+    });
+  });
+  updateTotals();
+}
+function updateTotals(){
+  const totalVal=portfolio.reduce((s,p)=>s+p.price,0);
+  const totalRent=portfolio.reduce((s,p)=>s+p.rent*12,0);
+  const totalCF=portfolio.reduce((s,p)=>s+(p.rent*12*0.85-p.price*0.005),0);
+  const avgYield=totalVal?((totalCF/totalVal)*100).toFixed(2)+'%':'—';
+  document.getElementById('p-value').textContent=fmt(totalVal);
+  document.getElementById('p-rent').textContent=fmt(totalRent);
+  document.getElementById('p-yield').textContent=avgYield;
+  document.getElementById('p-cf').textContent=fmt(totalCF);
+}
+document.getElementById('add-row').addEventListener('click',()=>{
+  portfolio.push({name:'New Property',area:'—',price:5000000,rent:15000});renderPortfolio();
+});
+renderPortfolio();
+
+/* ============ HPI CHART ============ */
+function drawLine(svgId,data,opts={}){
+  const svg=document.getElementById(svgId);
+  if(!svg)return;
+  const w=600,h=240,pad={t:20,r:20,b:30,l:42};
+  const min=opts.min!==undefined?opts.min:Math.min(...data.flat().filter(v=>typeof v==='number'));
+  const max=opts.max!==undefined?opts.max:Math.max(...data.flat().filter(v=>typeof v==='number'));
+  const xN=data[0].length;
+  const x=i=>pad.l+(i/(xN-1))*(w-pad.l-pad.r);
+  const y=v=>pad.t+(1-(v-min)/(max-min))*(h-pad.t-pad.b);
+  const labels=opts.labels||[];
+
+  let html='';
+  // Grid lines
+  for(let i=0;i<=4;i++){
+    const yy=pad.t+(i/4)*(h-pad.t-pad.b);
+    const val=max-(i/4)*(max-min);
+    html+=`<line x1="${pad.l}" y1="${yy}" x2="${w-pad.r}" y2="${yy}" stroke="#E5DFD2" stroke-width="1"/>`;
+    html+=`<text x="${pad.l-8}" y="${yy+3}" font-family="JetBrains Mono" font-size="9" fill="#9A9A95" text-anchor="end">${opts.fmt?opts.fmt(val):val.toFixed(0)}</text>`;
+  }
+  // X labels
+  if(labels.length){
+    const step=Math.ceil(xN/6);
+    for(let i=0;i<xN;i+=step){
+      html+=`<text x="${x(i)}" y="${h-pad.b+14}" font-family="JetBrains Mono" font-size="9" fill="#9A9A95" text-anchor="middle">${labels[i]}</text>`;
+    }
+  }
+  // Confidence band (if 3 series)
+  if(data.length>=3){
+    const upper=data[1],lower=data[2];
+    let bandPath=`M ${x(0)} ${y(upper[0])}`;
+    for(let i=1;i<xN;i++)bandPath+=` L ${x(i)} ${y(upper[i])}`;
+    for(let i=xN-1;i>=0;i--)bandPath+=` L ${x(i)} ${y(lower[i])}`;
+    bandPath+=' Z';
+    html+=`<path d="${bandPath}" fill="rgba(47,93,80,0.08)" stroke="rgba(47,93,80,0.2)" stroke-width="1" stroke-dasharray="3,3"/>`;
+  }
+  // National avg as dashed
+  if(opts.secondary){
+    const sec=opts.secondary;
+    let p=`M ${x(0)} ${y(sec[0])}`;
+    for(let i=1;i<xN;i++)p+=` L ${x(i)} ${y(sec[i])}`;
+    html+=`<path d="${p}" fill="none" stroke="#4A7B8B" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.7"/>`;
+  }
+  // Main line + area gradient
+  const main=data[0];
+  let path=`M ${x(0)} ${y(main[0])}`;
+  for(let i=1;i<xN;i++){
+    const cpx1=x(i-1)+(x(i)-x(i-1))/2;
+    const cpy1=y(main[i-1]);
+    const cpx2=x(i-1)+(x(i)-x(i-1))/2;
+    const cpy2=y(main[i]);
+    path+=` C ${cpx1} ${cpy1}, ${cpx2} ${cpy2}, ${x(i)} ${y(main[i])}`;
+  }
+  const areaPath=path+` L ${x(xN-1)} ${h-pad.b} L ${x(0)} ${h-pad.b} Z`;
+  html+=`<defs>
+    <linearGradient id="${svgId}-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2F5D50" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#2F5D50" stop-opacity="0"/>
+    </linearGradient>
+  </defs>`;
+  html+=`<path d="${areaPath}" fill="url(#${svgId}-grad)"/>`;
+  html+=`<path d="${path}" fill="none" stroke="#2F5D50" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+  // Last dot
+  html+=`<circle cx="${x(xN-1)}" cy="${y(main[xN-1])}" r="4" fill="#2F5D50" stroke="#FFFFFF" stroke-width="2"/>`;
+  html+=`<circle cx="${x(xN-1)}" cy="${y(main[xN-1])}" r="9" fill="#2F5D50" opacity="0.2"/>`;
+
+  svg.innerHTML=html;
+}
+
+const months=['Apr 24','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan 25','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan 26','Feb','Mar'];
+const hpi=[100,100.4,101.1,101.8,102.2,102.6,103.4,103.8,104.5,104.9,105.4,105.8,106.2,106.6,107.1,107.4,107.8,108.2,108.5,108.7,108.9,109.2,109.5,109.7];
+const hpiUp=hpi.map(v=>v+1.4);
+const hpiLow=hpi.map(v=>v-1.2);
+const hpiNat=[100,100.2,100.5,100.7,101.0,101.2,101.5,101.7,102.0,102.2,102.5,102.7,103.0,103.2,103.4,103.6,103.8,104.0,104.2,104.3,104.5,104.7,104.9,105.0];
+drawLine('chart-hpi',[hpi,hpiUp,hpiLow],{labels:months,secondary:hpiNat,min:98,max:112,fmt:v=>v.toFixed(0)});
+
+/* ============ TAKE-UP CHART ============ */
+function drawTakeup(){
+  const svg=document.getElementById('chart-takeup');
+  if(!svg)return;
+  const w=600,h=240,pad={t:20,r:42,b:30,l:42};
+  const months12=['May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar','Apr'];
+  const takeup=[68,71,72,70,73,75,76,74,77,76,78,78];
+  const supply=[1200,1100,1350,1280,1400,1500,1620,1550,1480,1700,1650,1750];
+  const xN=months12.length;
+  const xx=i=>pad.l+(i/(xN-1))*(w-pad.l-pad.r);
+  const y1=v=>pad.t+(1-(v-60)/30)*(h-pad.t-pad.b);
+  const sMax=2000,sMin=1000;
+  const y2=v=>pad.t+(1-(v-sMin)/(sMax-sMin))*(h-pad.t-pad.b);
+
+  let html='';
+  for(let i=0;i<=4;i++){
+    const yy=pad.t+(i/4)*(h-pad.t-pad.b);
+    const val=90-(i/4)*30;
+    html+=`<line x1="${pad.l}" y1="${yy}" x2="${w-pad.r}" y2="${yy}" stroke="#E5DFD2" stroke-width="1"/>`;
+    html+=`<text x="${pad.l-8}" y="${yy+3}" font-family="JetBrains Mono" font-size="9" fill="#9A9A95" text-anchor="end">${val.toFixed(0)}%</text>`;
+    const valR=2000-(i/4)*1000;
+    html+=`<text x="${w-pad.r+6}" y="${yy+3}" font-family="JetBrains Mono" font-size="9" fill="#9A9A95" text-anchor="start">${(valR/1000).toFixed(1)}k</text>`;
+  }
+  for(let i=0;i<xN;i+=2){
+    html+=`<text x="${xx(i)}" y="${h-pad.b+14}" font-family="JetBrains Mono" font-size="9" fill="#9A9A95" text-anchor="middle">${months12[i]}</text>`;
+  }
+  // Bars (supply)
+  const bw=(w-pad.l-pad.r)/xN*0.5;
+  supply.forEach((v,i)=>{
+    const bh=h-pad.b-y2(v);
+    html+=`<rect x="${xx(i)-bw/2}" y="${y2(v)}" width="${bw}" height="${bh}" fill="#C4943A" opacity="0.35" rx="2"/>`;
+  });
+  // Line (takeup)
+  let path=`M ${xx(0)} ${y1(takeup[0])}`;
+  for(let i=1;i<xN;i++){
+    const cpx1=xx(i-1)+(xx(i)-xx(i-1))/2;
+    path+=` C ${cpx1} ${y1(takeup[i-1])}, ${cpx1} ${y1(takeup[i])}, ${xx(i)} ${y1(takeup[i])}`;
+  }
+  html+=`<path d="${path}" fill="none" stroke="#2F5D50" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+  takeup.forEach((v,i)=>{
+    html+=`<circle cx="${xx(i)}" cy="${y1(v)}" r="3" fill="#2F5D50" stroke="#FFFFFF" stroke-width="1.5"/>`;
+  });
+  svg.innerHTML=html;
+}
+drawTakeup();
+
+/* ============ ARCHETYPE SCATTER ============ */
+function drawScatter(){
+  const svg=document.getElementById('chart-scatter');
+  if(!svg)return;
+  const w=600,h=280,pad={t:20,r:20,b:36,l:50};
+  // x = price ฿/sqm, y = deviation from baseline %
+  const cats=[
+    {label:'Studio',color:'#7C5BA8',data:[[85,-12],[92,-8],[98,-5],[105,2],[110,8],[88,-15]]},
+    {label:'1BR Std',color:'#2F5D50',data:[[125,-3],[140,-1],[155,3],[148,-2],[165,5],[172,8],[138,-5],[160,4]]},
+    {label:'2BR Premium',color:'#4A7B8B',data:[[170,-2],[185,4],[195,6],[210,10],[180,-1],[200,8]]},
+    {label:'Penthouse',color:'#C4943A',data:[[220,12],[245,18],[270,22],[290,28]]}
+  ];
+  const xMin=70,xMax=320;
+  const yMin=-25,yMax=35;
+  const xx=v=>pad.l+(v-xMin)/(xMax-xMin)*(w-pad.l-pad.r);
+  const yy=v=>pad.t+(1-(v-yMin)/(yMax-yMin))*(h-pad.t-pad.b);
+
+  let html='';
+  // Grid
+  for(let i=0;i<=4;i++){
+    const yp=pad.t+(i/4)*(h-pad.t-pad.b);
+    const val=yMax-(i/4)*(yMax-yMin);
+    html+=`<line x1="${pad.l}" y1="${yp}" x2="${w-pad.r}" y2="${yp}" stroke="#E5DFD2"/>`;
+    html+=`<text x="${pad.l-8}" y="${yp+3}" font-size="9" font-family="JetBrains Mono" fill="#9A9A95" text-anchor="end">${val>0?'+':''}${val.toFixed(0)}%</text>`;
+  }
+  for(let i=0;i<=5;i++){
+    const xp=pad.l+(i/5)*(w-pad.l-pad.r);
+    const val=xMin+(i/5)*(xMax-xMin);
+    html+=`<line x1="${xp}" y1="${pad.t}" x2="${xp}" y2="${h-pad.b}" stroke="#E5DFD2" opacity="0.5"/>`;
+    html+=`<text x="${xp}" y="${h-pad.b+14}" font-size="9" font-family="JetBrains Mono" fill="#9A9A95" text-anchor="middle">฿${val.toFixed(0)}K</text>`;
+  }
+  // Baseline at y=0
+  html+=`<line x1="${pad.l}" y1="${yy(0)}" x2="${w-pad.r}" y2="${yy(0)}" stroke="#2F5D50" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>`;
+  html+=`<text x="${w-pad.r-4}" y="${yy(0)-4}" font-size="9" font-family="JetBrains Mono" fill="#2F5D50" text-anchor="end" opacity="0.8">baseline</text>`;
+  // Axis labels
+  html+=`<text x="${w/2}" y="${h-4}" font-size="10" fill="#6B6B68" text-anchor="middle">Price ฿/sqm</text>`;
+  html+=`<text x="${pad.l-30}" y="${h/2}" font-size="10" fill="#6B6B68" text-anchor="middle" transform="rotate(-90 ${pad.l-30} ${h/2})">Deviation %</text>`;
+  // Points
+  cats.forEach(c=>{
+    c.data.forEach(([px,py])=>{
+      html+=`<circle cx="${xx(px)}" cy="${yy(py)}" r="5" fill="${c.color}" opacity="0.85" stroke="${c.color}" stroke-width="0.5">
+        <title>${c.label} · ฿${px}K · ${py>0?'+':''}${py}%</title>
+      </circle>`;
+      html+=`<circle cx="${xx(px)}" cy="${yy(py)}" r="9" fill="${c.color}" opacity="0.15"/>`;
+    });
+  });
+  svg.innerHTML=html;
+}
+drawScatter();
+
+/* ============ DOM BARS ============ */
+const domData=[
+  {name:'Asok',val:55,max:120},
+  {name:'Thonglor',val:62,max:120},
+  {name:'Phrom Phong',val:58,max:120},
+  {name:'Ari',val:71,max:120},
+  {name:'Phaya Thai',val:75,max:120},
+  {name:'Ratchada',val:84,max:120},
+  {name:'On Nut',val:88,max:120},
+  {name:'Bang Sue',val:108,max:120}
+];
+document.getElementById('dom-bars').innerHTML=domData.map(d=>`
+  <div class="dom-row">
+    <div class="name">${d.name}</div>
+    <div class="track"><div class="fill" style="width:${(d.val/d.max)*100}%;${d.val>80?'background:linear-gradient(90deg,#C4943A,#A85541)':''}"></div></div>
+    <div class="num">${d.val}d</div>
+  </div>
+`).join('');
+
+/* ============ ESC KEY ============ */
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    sidebar.classList.remove('open');overlay.classList.remove('show');
+  }
+});
+
+/* ============ Resize map after layout settles ============ */
+window.addEventListener('load',()=>{setTimeout(()=>{if(map)map.invalidateSize()},200)});
+
+} catch(e) {
+  console.error('[propdecoded] Investor JS error:', e.message, '\n', e.stack);
+}
+};
 </script>
 </body>
 </html>
